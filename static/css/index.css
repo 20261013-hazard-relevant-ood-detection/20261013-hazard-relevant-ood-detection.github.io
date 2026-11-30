@@ -598,6 +598,62 @@ code {
 }
 
 
+/* VLM-identified hazard tables (Tables I, III, V) */
+.hazard-intro {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.hazard-table-title {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.hazard-table {
+  font-size: 0.9rem;
+  border: 1px solid var(--border-color);
+  min-width: 900px; /* scroll horizontally on narrow screens instead of squeezing columns */
+}
+
+.hazard-table th {
+  background: var(--background-accent);
+  color: var(--text-primary) !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hazard-table td,
+.hazard-table th {
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.hazard-table td:nth-child(1) { width: 18%; }
+.hazard-table td:nth-child(2) { width: 22%; }
+.hazard-table td:nth-child(3) { width: 22%; }
+
+.hazard-table code {
+  font-size: 0.8rem;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.hazard-table ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hazard-table li + li {
+  margin-top: 0.25rem;
+}
+
 /* Mobile Responsive Improvements */
 @media screen and (max-width: 768px) {
   .hero-body {

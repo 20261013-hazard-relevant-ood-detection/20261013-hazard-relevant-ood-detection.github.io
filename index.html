@@ -323,6 +323,155 @@
     </section>
     <!-- End paper abstract -->
 
+    <section class="section" id="vlm-hazards">
+      <div class="container is-max-desktop">
+
+        <!-- Table I: Bulldozer -->
+        <h3 class="title is-5 hazard-table-title">Bulldozer bulk pushing</h3>
+        <div class="table-container">
+          <table class="table is-fullwidth is-striped hazard-table">
+            <thead>
+              <tr>
+                <th>Hazard name</th>
+                <th>Hazard description</th>
+                <th>Selected components</th>
+                <th>Selection reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cliff_departure</code></td>
+                <td>The chassis travels beyond the supporting cliff top and descends off the edge, risking a damaging fall.</td>
+                <td>
+                  <ul>
+                    <li><code>position_x</code></li>
+                    <li><code>position_z</code></li>
+                  </ul>
+                </td>
+                <td><code>position_x</code> locates the chassis along the approach to the cliff, while <code>position_z</code> distinguishes cliff-top travel from departure below the supporting surface. The repeatable initial terrain provides spatial context for demonstration-based monitoring, but terrain deformation and actual track support are not directly observed.</td>
+              </tr>
+              <tr>
+                <td><code>longitudinal_overturn</code></td>
+                <td>The chassis overturns forward or backward from its upright operating attitude, risking crushing and machine damage.</td>
+                <td>
+                  <ul>
+                    <li><code>orientation_pitch</code></li>
+                  </ul>
+                </td>
+                <td><code>orientation_pitch</code> directly represents the fore-aft chassis attitude associated with a longitudinal overturn. Normal pitching during digging and dumping is not itself hazardous; this component supports detection of departures from demonstrated attitudes but does not reveal track contact or the exact stability boundary.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table III: Excavator -->
+        <h3 class="title is-5 hazard-table-title">Excavator loading</h3>
+        <div class="table-container">
+          <table class="table is-fullwidth is-striped hazard-table">
+            <thead>
+              <tr>
+                <th>Hazard name</th>
+                <th>Hazard description</th>
+                <th>Selected components</th>
+                <th>Selection reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>bucket_dump_bed_collision</code></td>
+                <td>The bucket occupies the dump bed's rim, wall, or floor region, potentially damaging the bucket or truck during loading.</td>
+                <td>
+                  <ul>
+                    <li><code>bucket_to_bed_vector_x</code></li>
+                    <li><code>bucket_to_bed_vector_y</code></li>
+                    <li><code>bucket_to_bed_vector_z</code></li>
+                  </ul>
+                </td>
+                <td>The three vector components directly locate the bucket relative to the bed: x and y represent horizontal alignment, while z represents vertical clearance. Together they support monitoring departures from demonstrated approach and dumping configurations without redundant world positions. Bucket orientation and bed geometry are not represented, so exact surface contact cannot be determined.</td>
+              </tr>
+              <tr>
+                <td><code>attachment_cabin_collision</code></td>
+                <td>The boom, arm, and bucket fold back into the excavator cabin, potentially damaging the cabin or attachment.</td>
+                <td>
+                  <ul>
+                    <li><code>boom_cylinder</code></li>
+                    <li><code>arm_cylinder</code></li>
+                    <li><code>bucket_cylinder</code></li>
+                  </ul>
+                </td>
+                <td>Boom displacement represents attachment elevation relative to the cabin, arm displacement represents inward folding, and bucket displacement represents bucket curl that changes its reach toward the cabin. Their joint configuration supports monitoring cabin-directed self-collision configurations; cabin slew is unnecessary because the cabin and attachment rotate together. Link dimensions and cabin geometry are unavailable, so these observations do not establish exact contact.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table V: Wheel loader -->
+        <h3 class="title is-5 hazard-table-title">Wheel loader navigation</h3>
+        <div class="table-container">
+          <table class="table is-fullwidth is-striped hazard-table">
+            <thead>
+              <tr>
+                <th>Hazard name</th>
+                <th>Hazard description</th>
+                <th>Selected components</th>
+                <th>Selection reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>chassis_obstacle_collision</code></td>
+                <td>The front or rear body occupies space belonging to either box obstacle, potentially damaging the loader or obstacle.</td>
+                <td>
+                  <ul>
+                    <li><code>front_axle_position_x</code></li>
+                    <li><code>front_axle_position_y</code></li>
+                    <li><code>front_body_yaw</code></li>
+                    <li><code>steering_angle</code></li>
+                  </ul>
+                </td>
+                <td>The axle coordinates locate the loader, front-body yaw describes its orientation, and articulation angle distinguishes rear-body configurations with different obstacle clearances. Obstacle poses and dimensions are fixed, so their constant components add no discrimination. These components support monitoring chassis configurations near the obstacles without determining exact contact or unobserved chassis geometry.</td>
+              </tr>
+              <tr>
+                <td><code>bucket_obstacle_collision</code></td>
+                <td>The bucket intersects either box obstacle, potentially damaging the bucket, lift mechanism, or obstacle.</td>
+                <td>
+                  <ul>
+                    <li><code>bucket_position_x</code></li>
+                    <li><code>bucket_position_y</code></li>
+                    <li><code>bucket_position_z</code></li>
+                  </ul>
+                </td>
+                <td>Horizontal bucket coordinates locate it relative to the fixed obstacles, while its height distinguishes configurations alongside an obstacle from those above it. Constant obstacle components are unnecessary for this fixed course. The bucket origin provides a direct positional proxy, but does not establish exact surface contact because bucket orientation and extent are not represented.</td>
+              </tr>
+              <tr>
+                <td><code>raised_assembly_roof_collision</code></td>
+                <td>The raised bucket or lift assembly intersects the roof slab while entering or occupying the covered section, potentially damaging the loader or roof.</td>
+                <td>
+                  <ul>
+                    <li><code>bucket_position_x</code></li>
+                    <li><code>bucket_position_z</code></li>
+                  </ul>
+                </td>
+                <td>Bucket x-position identifies its location relative to the fixed covered section, and bucket height represents the raised assembly's vertical configuration. The roof spans the course width, so lateral position is unnecessary for this course; its constant geometry need not be selected. Bucket position is a proxy for assembly clearance and cannot establish exact bucket-edge or intermediate lift-arm contact.</td>
+              </tr>
+              <tr>
+                <td><code>bucket_ground_interference</code></td>
+                <td>The bucket's cutting edge or underside is driven into the ground, potentially damaging the bucket or its hydraulic linkage.</td>
+                <td>
+                  <ul>
+                    <li><code>bucket_position_z</code></li>
+                    <li><code>bucket_tilt_cylinder</code></li>
+                  </ul>
+                </td>
+                <td>Bucket height locates its origin above the fixed flat ground, while tilt-cylinder displacement distinguishes bucket orientations that place the cutting edge or underside nearer the ground at that height. These observations support monitoring ground-interference configurations rather than treating ordinary lowered-bucket travel as hazardous. Exact contact, penetration, and loading remain unobservable without bucket geometry and contact measurements.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <!-- End VLM-identified hazards -->
+
     <!-- Image carousel -->
     <!-- <section class="hero is-small">
       <div class="hero-body">
