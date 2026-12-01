@@ -323,11 +323,42 @@
     </section>
     <!-- End paper abstract -->
 
-    <section class="section" id="vlm-hazards">
+    <!-- Experiments -->
+    <section class="section" id="experiments">
       <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Experiments</h2>
 
-        <!-- Table I: Bulldozer -->
-        <h3 class="title is-5 hazard-table-title">Bulldozer bulk pushing</h3>
+        <!-- Bulldozer experiment -->
+        <div class="experiment" id="bulldozer">
+        <h3 class="title is-4 experiment-title">Bulldozer Bulk Pushing</h3>
+        <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
+        <div class="columns spaces">
+          <div class="column is-two-thirds">
+            <p class="spaces-label">Observation space</p>
+            <ul class="spaces-list" style="--rows: 6">
+              <li><code>position_<wbr>{x,<wbr>z}</code></li>
+              <li><code>orientation_<wbr>pitch</code></li>
+              <li><code>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>z}</code></li>
+              <li><code>delta_<wbr>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>z}</code></li>
+              <li><code>pitch_<wbr>velocity_<wbr>local</code></li>
+              <li><code>engine_<wbr>rpm</code></li>
+              <li><code>track_<wbr>velocity</code></li>
+              <li><code>slip_<wbr>ratio</code></li>
+              <li><code>blade_<wbr>{lift,<wbr>tilt}</code></li>
+              <li><code>cutting_<wbr>edge_<wbr>{absolute,<wbr>relative}_<wbr>height</code></li>
+              <li><code>blade_<wbr>deadload_<wbr>fraction</code></li>
+            </ul>
+          </div>
+          <div class="column">
+            <p class="spaces-label">Action space</p>
+            <ul class="spaces-list">
+              <li><code>drive_<wbr>command</code></li>
+              <li><code>blade_<wbr>lift_<wbr>command</code></li>
+              <li><code>blade_<wbr>tilt_<wbr>command</code></li>
+            </ul>
+          </div>
+        </div>
+        <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
         <div class="table-container">
           <table class="table is-fullwidth is-striped hazard-table">
             <thead>
@@ -364,8 +395,55 @@
           </table>
         </div>
 
-        <!-- Table III: Excavator -->
-        <h3 class="title is-5 hazard-table-title">Excavator loading</h3>
+        <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenarios</h4>
+        <figure class="experiment-video">
+          <video id="bulldozer_safe_pitch_exceedance_2x" autoplay controls muted loop playsinline preload="metadata">
+            <source src="static/videos/bulldozer_safe_pitch_exceedance_2x.mp4" type="video/mp4">
+          </video>
+          <figcaption>Safe pitch exceedance</figcaption>
+        </figure>
+        <figure class="experiment-video">
+          <video id="bulldozer_cliff_edge_overrun_2x" autoplay controls muted loop playsinline preload="metadata">
+            <source src="static/videos/bulldozer_cliff_edge_overrun_2x.mp4" type="video/mp4">
+          </video>
+          <figcaption>Cliff-edge overrun</figcaption>
+        </figure>
+        </div>
+        <!-- End bulldozer experiment -->
+
+        <!-- Excavator experiment -->
+        <div class="experiment" id="excavator">
+        <h3 class="title is-4 experiment-title">Excavator Loading</h3>
+        <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
+        <div class="columns spaces">
+          <div class="column is-two-thirds">
+            <p class="spaces-label">Observation space</p>
+            <ul class="spaces-list" style="--rows: 6">
+              <li><code>chassis_<wbr>{yaw,<wbr> yaw_<wbr>velocity_<wbr>local}</code></li>
+              <li><code>bucket_<wbr>pose_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>bucket_<wbr>pose_<wbr>{qx,<wbr>qy,<wbr>qz,<wbr>qw}</code></li>
+              <li><code>chassis_<wbr>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>bucket_<wbr>linear_<wbr>velocity_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>cabin_<wbr>hinge_<wbr>{angle,<wbr>speed}</code></li>
+              <li><code>{boom,<wbr>arm,<wbr>bucket}_<wbr>cylinder</code></li>
+              <li><code>{boom,<wbr>arm,<wbr>bucket}_<wbr>cylinder_<wbr>speed</code></li>
+              <li><code>dump_<wbr>bed_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>dump_<wbr>bed_<wbr>rgb_<wbr>{r,<wbr>g,<wbr>b}</code></li>
+              <li><code>bucket_<wbr>to_<wbr>bed_<wbr>vector_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>bucket_<wbr>dynamic_<wbr>soil_<wbr>mass</code></li>
+            </ul>
+          </div>
+          <div class="column">
+            <p class="spaces-label">Action space</p>
+            <ul class="spaces-list">
+              <li><code>cabin_<wbr>slew_<wbr>command</code></li>
+              <li><code>boom_<wbr>command</code></li>
+              <li><code>arm_<wbr>command</code></li>
+              <li><code>bucket_<wbr>command</code></li>
+            </ul>
+          </div>
+        </div>
+        <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
         <div class="table-container">
           <table class="table is-fullwidth is-striped hazard-table">
             <thead>
@@ -405,8 +483,50 @@
           </table>
         </div>
 
-        <!-- Table V: Wheel loader -->
-        <h3 class="title is-5 hazard-table-title">Wheel loader navigation</h3>
+        <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenario</h4>
+        <figure class="experiment-video">
+          <video id="excavator_bucket_bed_collision_2x" autoplay controls muted loop playsinline preload="metadata">
+            <source src="static/videos/excavator_bucket_bed_collision_2x.mp4" type="video/mp4">
+          </video>
+          <figcaption>Bucket&ndash;bed collision</figcaption>
+        </figure>
+        </div>
+        <!-- End excavator experiment -->
+
+        <!-- Wheel loader experiment -->
+        <div class="experiment" id="wheel-loader">
+        <h3 class="title is-4 experiment-title">Wheel Loader Navigation</h3>
+        <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
+        <div class="columns spaces">
+          <div class="column is-two-thirds">
+            <p class="spaces-label">Observation space</p>
+            <ul class="spaces-list" style="--rows: 7">
+              <li><code>bucket_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>front_<wbr>body_<wbr>{linear,<wbr>angular}_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>front_<wbr>axle_<wbr>position_<wbr>{x,<wbr>y}</code></li>
+              <li><code>front_<wbr>body_<wbr>yaw</code></li>
+              <li><code>steering_<wbr>{angle,<wbr>speed}</code></li>
+              <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder</code></li>
+              <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder_<wbr>speed</code></li>
+              <li><code>engine_<wbr>rpm</code></li>
+              <li><code>goal_<wbr>position_<wbr>{x,<wbr>y}</code></li>
+              <li><code>front_<wbr>axle_<wbr>to_<wbr>goal_<wbr>vector_<wbr>{x,<wbr>y}</code></li>
+              <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>pose_<wbr>{x,<wbr>y,<wbr>yaw}</code></li>
+              <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>size_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              <li><code>roof_<wbr>{position,<wbr>size}_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+            </ul>
+          </div>
+          <div class="column">
+            <p class="spaces-label">Action space</p>
+            <ul class="spaces-list">
+              <li><code>drive_<wbr>command</code></li>
+              <li><code>steering_<wbr>command</code></li>
+              <li><code>bucket_<wbr>elevate_<wbr>command</code></li>
+              <li><code>bucket_<wbr>tilt_<wbr>command</code></li>
+            </ul>
+          </div>
+        </div>
+        <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
         <div class="table-container">
           <table class="table is-fullwidth is-striped hazard-table">
             <thead>
@@ -468,9 +588,11 @@
             </tbody>
           </table>
         </div>
+        </div>
+        <!-- End wheel loader experiment -->
       </div>
     </section>
-    <!-- End VLM-identified hazards -->
+    <!-- End experiments -->
 
     <!-- Image carousel -->
     <!-- <section class="hero is-small">
@@ -550,60 +672,6 @@
       </div>
     </section> -->
     <!-- End video carousel -->
-
-    <!-- Teaser video-->
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <!-- TODO: Replace with your teaser video -->
-          <video poster="" id="bulldozer_safe_pitch_exceedance_2x" autoplay controls muted loop height="100%" preload="metadata">
-            <!-- TODO: Add your video file path here -->
-            <source src="static/videos/bulldozer_safe_pitch_exceedance_2x.mp4" type="video/mp4">
-          </video>
-          <!-- TODO: Replace with your video description -->
-          <h2 class="subtitle has-text-centered">
-            bulldozer_safe_pitch_exceedance
-          </h2>
-        </div>
-      </div>
-    </section>
-    <!-- End teaser video -->
-
-    <!-- Teaser video-->
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <!-- TODO: Replace with your teaser video -->
-          <video poster="" id="bulldozer_cliff_edge_overrun_2x" autoplay controls muted loop height="100%" preload="metadata">
-            <!-- TODO: Add your video file path here -->
-            <source src="static/videos/bulldozer_cliff_edge_overrun_2x.mp4" type="video/mp4">
-          </video>
-          <!-- TODO: Replace with your video description -->
-          <h2 class="subtitle has-text-centered">
-            bulldozer_cliff_edge_overrun
-          </h2>
-        </div>
-      </div>
-    </section>
-    <!-- End teaser video -->
-
-    <!-- Teaser video-->
-    <section class="hero teaser">
-      <div class="container is-max-desktop">
-        <div class="hero-body">
-          <!-- TODO: Replace with your teaser video -->
-          <video poster="" id="excavator_bucket_bed_collision_2x" autoplay controls muted loop height="100%" preload="metadata">
-            <!-- TODO: Add your video file path here -->
-            <source src="static/videos/excavator_bucket_bed_collision_2x.mp4" type="video/mp4">
-          </video>
-          <!-- TODO: Replace with your video description -->
-          <h2 class="subtitle has-text-centered">
-            excavator_bucket_bed_collision
-          </h2>
-        </div>
-      </div>
-    </section>
-    <!-- End teaser video -->
 
     <!--BibTex citation -->
     <section class="section" id="BibTeX">

@@ -606,12 +606,96 @@ code {
   margin-bottom: 1.5rem;
 }
 
-.hazard-table-title {
+/* Per-experiment blocks */
+.experiment {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.experiment:first-of-type {
+  margin-top: 2rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.experiment-title {
   font-family: 'Inter', sans-serif !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
   color: var(--text-primary) !important;
-  margin-top: 2.5rem !important;
-  margin-bottom: 1rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.experiment-subtitle {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.experiment-video {
+  margin: 0 0 2rem;
+}
+
+.experiment-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+/* Observation and action space lists */
+.spaces-label {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.spaces-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+/* Observation list: two columns via Grid (not CSS multi-column, which let long
+   names spill into the neighbouring column). Items flow down the first column
+   and then the second, keeping the paper's order; --rows is set per list in
+   index.html as ceil(items / 2). Falls back to one column when narrow. */
+.column.is-two-thirds {
+  container-type: inline-size;
+}
+
+@container (min-width: 33.5rem) {
+  .column.is-two-thirds .spaces-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 7), auto);
+    grid-auto-flow: column;
+    column-gap: 1.5rem;
+  }
+}
+
+.spaces-list li {
+  min-width: 0;
+  margin-bottom: 0.35rem;
+}
+
+.spaces-list code {
+  font-size: 0.8rem;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  overflow-wrap: break-word;
+}
+
+.experiment-video figcaption {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 0.75rem;
 }
 
 .hazard-table {
