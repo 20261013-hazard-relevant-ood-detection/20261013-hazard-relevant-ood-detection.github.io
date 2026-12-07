@@ -598,32 +598,218 @@ code {
 }
 
 
-/* VLM-identified hazard tables (Tables I, III, V) */
-.hazard-intro {
+/* ==========================================================================
+   HROD project page
+   ========================================================================== */
+
+/* Title: acronym on its own line, full paper title below */
+.publication-title .title-acronym {
+  display: block;
+  font-size: 4.25rem;
+  letter-spacing: -0.02em;
+}
+
+.publication-title .title-full {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Light section background (replaces "hero is-light", whose flex layout can
+   shrink the container to the width of short content) */
+.section.is-alt {
+  background: var(--background-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-lead {
+  max-width: 46rem;
+  margin: 0 auto 2rem;
   color: var(--text-secondary);
   font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* Figures from the paper. Several PNGs have a transparent background with
+   dark text, so each image gets its own white background. */
+.paper-figure {
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.paper-figure.is-narrow {
+  max-width: 44rem;
+}
+
+.paper-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--border-radius);
+}
+
+.paper-figure img + img {
+  margin-top: 0.75rem;
+}
+
+.paper-figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Teaser */
+.teaser-section {
+  padding-top: 0;
+}
+
+.tldr {
+  max-width: 46rem;
+  margin: 2rem auto 0;
+  color: var(--text-primary);
+  font-size: 1.15rem;
   line-height: 1.7;
-  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Method overview */
+.method-summary {
+  max-width: 46rem;
+  margin: 2rem auto 0;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.method-summary strong {
+  color: var(--text-primary);
+}
+
+/* Experiments: main results */
+.findings {
+  margin: 0 auto 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--background-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.findings-title {
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.findings ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.findings li + li {
+  margin-top: 0.75rem;
+}
+
+.findings strong {
+  color: var(--text-primary);
+}
+
+/* Experiments: compared methods and metrics */
+.legend-title {
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.legend dl {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.legend dt {
+  margin-top: 0.6rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.legend dd {
+  margin: 0;
+}
+
+.legend-note {
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.legend a,
+.method-summary a,
+.spaces-note a {
+  color: var(--primary-color);
+}
+
+.legend a:hover,
+.method-summary a:hover,
+.spaces-note a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.task-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.task-nav a {
+  padding: 0.4rem 1rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.task-nav a:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 /* Per-experiment blocks */
 .experiment {
-  margin-top: 3.5rem;
+  margin-top: 3rem;
   padding-top: 2.5rem;
   border-top: 1px solid var(--border-color);
-}
-
-.experiment:first-of-type {
-  margin-top: 2rem;
-  padding-top: 0;
-  border-top: none;
+  scroll-margin-top: 1rem;
 }
 
 .experiment-title {
   font-family: 'Inter', sans-serif !important;
   font-weight: 800 !important;
   color: var(--text-primary) !important;
-  margin-bottom: 1.25rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.experiment-lead {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.7;
 }
 
 .experiment-subtitle {
@@ -634,16 +820,124 @@ code {
   margin-bottom: 0.75rem !important;
 }
 
-.experiment-video {
-  margin: 0 0 2rem;
+/* Evaluated scenarios: one card per scenario */
+.scenario {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-left-width: 4px;
+  border-radius: var(--border-radius);
 }
 
-.experiment-video video {
+.scenario.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.scenario.is-hazard-relevant {
+  border-left-color: #dc2626;
+}
+
+.scenario.is-hazard-irrelevant {
+  border-left-color: #16a34a;
+}
+
+.scenario-media {
+  margin: 0;
+}
+
+.scenario-media video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-md);
+  border-radius: 8px;
+}
+
+.scenario-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.scenario-tag.is-hazard-relevant {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.scenario-tag.is-hazard-irrelevant {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.scenario-title {
+  margin: 0.5rem 0 0.4rem;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.scenario-body p {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.scenario-body code,
+.table-note code,
+.takeaways code,
+.paper-figure figcaption code,
+.section-lead code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.scenario-diagram {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-top: 0.75rem;
+  background: #fff;
+}
+
+.scenario-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.scenario-pair figure {
+  margin: 0;
+}
+
+.scenario-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.scenario-pair figcaption {
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.video-note {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
 /* Observation and action space lists */
@@ -665,12 +959,12 @@ code {
    names spill into the neighbouring column). Items flow down the first column
    and then the second, keeping the paper's order; --rows is set per list in
    index.html as ceil(items / 2). Falls back to one column when narrow. */
-.column.is-two-thirds {
+.spaces .column.is-two-thirds {
   container-type: inline-size;
 }
 
 @container (min-width: 33.5rem) {
-  .column.is-two-thirds .spaces-list {
+  .spaces .column.is-two-thirds .spaces-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(var(--rows, 7), auto);
@@ -691,13 +985,13 @@ code {
   overflow-wrap: break-word;
 }
 
-.experiment-video figcaption {
-  text-align: center;
+.spaces-note {
+  margin-top: -0.5rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-top: 0.75rem;
+  font-size: 0.9rem;
 }
 
+/* Hazards identified by the VLM (verbatim output) */
 .hazard-table {
   font-size: 0.9rem;
   border: 1px solid var(--border-color);
@@ -736,6 +1030,271 @@ code {
 
 .hazard-table li + li {
   margin-top: 0.25rem;
+}
+
+/* Notes under tables */
+.table-note {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.table-container + .table-note {
+  margin-top: -0.75rem;
+}
+
+/* Detection results */
+.results-table {
+  min-width: 640px; /* scroll horizontally on narrow screens instead of squeezing columns */
+  border: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+/* Equal-width digits for the numeric cells only: applied to the header and
+   row labels, Inter's tabular figures also widen the hyphens in method names */
+.results-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table.is-wide {
+  min-width: 900px;
+}
+
+/* ".table.results-table" is needed to outrank Bulma's
+   ".table td:not([align]) { text-align: inherit }" */
+.table.results-table th,
+.table.results-table td {
+  padding: 0.45em 0.7em;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table.results-table thead th {
+  background: var(--background-accent);
+  color: var(--text-primary) !important;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.table.results-table thead th[scope="colgroup"] {
+  text-align: center;
+}
+
+.table.results-table thead .metric-col {
+  text-align: left;
+}
+
+.table.results-table tbody th[scope="row"] {
+  padding-left: 1.5em;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: left;
+}
+
+.table.results-table .scenario-row th {
+  background: var(--background-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+}
+
+.results-table .scenario-row .scenario-tag {
+  margin-left: 0.5rem;
+}
+
+.results-table .group-start {
+  border-left: 1px solid var(--border-color);
+}
+
+.results-table td.ours {
+  background: #eff6ff;
+}
+
+.results-table thead th.ours {
+  background: #dbeafe;
+}
+
+.results-table strong {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.takeaways {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.takeaways li + li {
+  margin-top: 0.5rem;
+}
+
+.takeaways-with-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.takeaways-with-figure .paper-figure {
+  margin: 0;
+}
+
+.takeaways-with-figure .paper-figure figcaption {
+  font-size: 0.85rem;
+}
+
+/* Prompts */
+.prompt-group-title {
+  margin: 2rem 0 0.75rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+details.prompt {
+  margin-bottom: 0.75rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  scroll-margin-top: 1rem;
+}
+
+details.prompt > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.85rem 1.1rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.prompt > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.prompt > summary::before {
+  content: '+';
+  flex: none;
+  width: 1rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-align: center;
+}
+
+details.prompt[open] > summary::before {
+  content: '\2212';
+}
+
+details.prompt > summary:hover {
+  background: var(--background-accent);
+}
+
+details.prompt > summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+.prompt-meta {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+pre.prompt-text {
+  max-height: 32rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem !important;
+  border: none !important;
+  border-top: 1px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: 0.8rem !important;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+
+/* Limitations */
+.limitations-list {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  list-style: disc;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.limitations-list li + li {
+  margin-top: 0.75rem;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title .title-acronym {
+    font-size: 3rem;
+  }
+
+  .publication-title .title-full {
+    font-size: 1.3rem;
+  }
+
+  .tldr {
+    font-size: 1.05rem;
+    text-align: left;
+  }
+
+  .findings {
+    padding: 1.25rem;
+  }
+
+  .scenario,
+  .takeaways-with-figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Keep the scroll-to-top button clear of the "More Works" button, which
+     moves to the bottom-right corner at this width */
+  .scroll-to-top {
+    right: 1rem;
+    bottom: 5.5rem;
+  }
+
+  .takeaways-with-figure .paper-figure {
+    max-width: 20rem;
+    margin: 0 auto;
+  }
+
+  .prompt-meta {
+    margin-left: 1.75rem;
+    flex-basis: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .publication-title .title-acronym {
+    font-size: 2.5rem;
+  }
+
+  .publication-title .title-full {
+    font-size: 1.15rem;
+  }
+
+  .scenario-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Mobile Responsive Improvements */

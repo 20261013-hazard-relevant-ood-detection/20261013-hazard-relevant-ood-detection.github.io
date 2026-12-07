@@ -119,6 +119,71 @@ function setupVideoCarouselAutoplay() {
     });
 }
 
+// The first frame of each scenario video was recorded before the simulator camera
+// was in place, so playback starts just after it. The video URLs carry the same
+// offset ("#t=0.05") for the initial still frame.
+const SCENARIO_VIDEO_START_SEC = 0.05;
+
+// Scenario videos: skip the first frame on every loop, and play only while in view
+function setupScenarioVideos() {
+    const videos = document.querySelectorAll('video[data-autoplay-in-view]');
+
+    if (videos.length === 0) return;
+
+    // Loop manually; the native "loop" attribute would restart from the first frame
+    videos.forEach(video => {
+        video.loop = false;
+        video.addEventListener('ended', () => {
+            video.currentTime = SCENARIO_VIDEO_START_SEC;
+            video.play().catch(() => {
+                // Playback was blocked; the controls remain available
+            });
+        });
+    });
+
+    if (!('IntersectionObserver' in window)) return;
+    // Respect the reduced-motion preference; the videos can still be started with their controls
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+                video.play().catch(() => {
+                    // Autoplay was blocked; the controls remain available
+                });
+            } else {
+                video.pause();
+            }
+        });
+    }, {
+        threshold: 0.4
+    });
+
+    videos.forEach(video => {
+        observer.observe(video);
+    });
+}
+
+// Open a collapsed <details> block when an in-page link points to it
+function openTargetDetails() {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+
+    const target = document.getElementById(id);
+    if (target && target.tagName === 'DETAILS') {
+        target.open = true;
+        target.scrollIntoView();
+    }
+}
+
+// These do not depend on jQuery, so they run even if the CDN is unreachable
+document.addEventListener('DOMContentLoaded', function() {
+    setupScenarioVideos();
+    openTargetDetails();
+});
+window.addEventListener('hashchange', openTargetDetails);
+
 $(document).ready(function() {
     // Check for click events on the navbar burger icon
 
