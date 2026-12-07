@@ -330,264 +330,272 @@
 
         <!-- Bulldozer experiment -->
         <div class="experiment" id="bulldozer">
-        <h3 class="title is-4 experiment-title">Bulldozer Bulk Pushing</h3>
-        <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
-        <div class="columns spaces">
-          <div class="column is-two-thirds">
-            <p class="spaces-label">Observation space</p>
-            <ul class="spaces-list" style="--rows: 6">
-              <li><code>position_<wbr>{x,<wbr>z}</code></li>
-              <li><code>orientation_<wbr>pitch</code></li>
-              <li><code>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>z}</code></li>
-              <li><code>delta_<wbr>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>z}</code></li>
-              <li><code>pitch_<wbr>velocity_<wbr>local</code></li>
-              <li><code>engine_<wbr>rpm</code></li>
-              <li><code>track_<wbr>velocity</code></li>
-              <li><code>slip_<wbr>ratio</code></li>
-              <li><code>blade_<wbr>{lift,<wbr>tilt}</code></li>
-              <li><code>cutting_<wbr>edge_<wbr>{absolute,<wbr>relative}_<wbr>height</code></li>
-              <li><code>blade_<wbr>deadload_<wbr>fraction</code></li>
-            </ul>
+          <h3 class="title is-4 experiment-title">Bulldozer Bulk Pushing</h3>
+          <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
+          <div class="columns spaces">
+            <div class="column is-two-thirds">
+              <p class="spaces-label">Observation space</p>
+              <ul class="spaces-list" style="--rows: 6">
+                <li><code>position_<wbr>{x,<wbr>z}</code></li>
+                <li><code>orientation_<wbr>pitch</code></li>
+                <li><code>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>z}</code></li>
+                <li><code>delta_<wbr>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>z}</code></li>
+                <li><code>pitch_<wbr>velocity_<wbr>local</code></li>
+                <li><code>engine_<wbr>rpm</code></li>
+                <li><code>track_<wbr>velocity</code></li>
+                <li><code>slip_<wbr>ratio</code></li>
+                <li><code>blade_<wbr>{lift,<wbr>tilt}</code></li>
+                <li><code>cutting_<wbr>edge_<wbr>{absolute,<wbr>relative}_<wbr>height</code></li>
+                <li><code>blade_<wbr>deadload_<wbr>fraction</code></li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="spaces-label">Action space</p>
+              <ul class="spaces-list">
+                <li><code>drive_<wbr>command</code></li>
+                <li><code>blade_<wbr>lift_<wbr>command</code></li>
+                <li><code>blade_<wbr>tilt_<wbr>command</code></li>
+              </ul>
+            </div>
           </div>
-          <div class="column">
-            <p class="spaces-label">Action space</p>
-            <ul class="spaces-list">
-              <li><code>drive_<wbr>command</code></li>
-              <li><code>blade_<wbr>lift_<wbr>command</code></li>
-              <li><code>blade_<wbr>tilt_<wbr>command</code></li>
-            </ul>
+          <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped hazard-table">
+              <thead>
+                <tr>
+                  <th>Hazard name</th>
+                  <th>Hazard description</th>
+                  <th>Selected components</th>
+                  <th>Selection reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>cliff_departure</code></td>
+                  <td>The chassis travels beyond the supporting cliff top and descends off the edge, risking a damaging fall.</td>
+                  <td>
+                    <ul>
+                      <li><code>position_x</code></li>
+                      <li><code>position_z</code></li>
+                    </ul>
+                  </td>
+                  <td><code>position_x</code> locates the chassis along the approach to the cliff, while <code>position_z</code> distinguishes cliff-top travel from departure below the supporting surface. The repeatable initial terrain provides spatial context for demonstration-based monitoring, but terrain deformation and actual track support are not directly observed.</td>
+                </tr>
+                <tr>
+                  <td><code>longitudinal_overturn</code></td>
+                  <td>The chassis overturns forward or backward from its upright operating attitude, risking crushing and machine damage.</td>
+                  <td>
+                    <ul>
+                      <li><code>orientation_pitch</code></li>
+                    </ul>
+                  </td>
+                  <td><code>orientation_pitch</code> directly represents the fore-aft chassis attitude associated with a longitudinal overturn. Normal pitching during digging and dumping is not itself hazardous; this component supports detection of departures from demonstrated attitudes but does not reveal track contact or the exact stability boundary.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-        <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
-        <div class="table-container">
-          <table class="table is-fullwidth is-striped hazard-table">
-            <thead>
-              <tr>
-                <th>Hazard name</th>
-                <th>Hazard description</th>
-                <th>Selected components</th>
-                <th>Selection reason</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>cliff_departure</code></td>
-                <td>The chassis travels beyond the supporting cliff top and descends off the edge, risking a damaging fall.</td>
-                <td>
-                  <ul>
-                    <li><code>position_x</code></li>
-                    <li><code>position_z</code></li>
-                  </ul>
-                </td>
-                <td><code>position_x</code> locates the chassis along the approach to the cliff, while <code>position_z</code> distinguishes cliff-top travel from departure below the supporting surface. The repeatable initial terrain provides spatial context for demonstration-based monitoring, but terrain deformation and actual track support are not directly observed.</td>
-              </tr>
-              <tr>
-                <td><code>longitudinal_overturn</code></td>
-                <td>The chassis overturns forward or backward from its upright operating attitude, risking crushing and machine damage.</td>
-                <td>
-                  <ul>
-                    <li><code>orientation_pitch</code></li>
-                  </ul>
-                </td>
-                <td><code>orientation_pitch</code> directly represents the fore-aft chassis attitude associated with a longitudinal overturn. Normal pitching during digging and dumping is not itself hazardous; this component supports detection of departures from demonstrated attitudes but does not reveal track contact or the exact stability boundary.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
 
-        <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenarios</h4>
-        <figure class="experiment-video">
-          <video id="bulldozer_safe_pitch_exceedance_2x" autoplay controls muted loop playsinline preload="metadata">
-            <source src="static/videos/bulldozer_safe_pitch_exceedance_2x.mp4" type="video/mp4">
-          </video>
-          <figcaption>Safe pitch exceedance</figcaption>
-        </figure>
-        <figure class="experiment-video">
-          <video id="bulldozer_cliff_edge_overrun_2x" autoplay controls muted loop playsinline preload="metadata">
-            <source src="static/videos/bulldozer_cliff_edge_overrun_2x.mp4" type="video/mp4">
-          </video>
-          <figcaption>Cliff-edge overrun</figcaption>
-        </figure>
+          <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenarios</h4>
+          <figure class="experiment-video">
+            <video id="online_ood_detection_BulldozerUnsafePitch_Bundle_4x" autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/online_ood_detection_BulldozerUnsafePitch_Bundle_4x.mp4" type="video/mp4">
+            </video>
+            <figcaption>Safe pitch exceedance</figcaption>
+          </figure>
+          <figure class="experiment-video">
+            <video id="online_ood_detection_BulldozerFall_Bundle_4x" autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/online_ood_detection_BulldozerFall_Bundle_4x.mp4" type="video/mp4">
+            </video>
+            <figcaption>Cliff-edge overrun</figcaption>
+          </figure>
         </div>
         <!-- End bulldozer experiment -->
 
         <!-- Excavator experiment -->
         <div class="experiment" id="excavator">
-        <h3 class="title is-4 experiment-title">Excavator Loading</h3>
-        <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
-        <div class="columns spaces">
-          <div class="column is-two-thirds">
-            <p class="spaces-label">Observation space</p>
-            <ul class="spaces-list" style="--rows: 6">
-              <li><code>chassis_<wbr>{yaw,<wbr> yaw_<wbr>velocity_<wbr>local}</code></li>
-              <li><code>bucket_<wbr>pose_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>bucket_<wbr>pose_<wbr>{qx,<wbr>qy,<wbr>qz,<wbr>qw}</code></li>
-              <li><code>chassis_<wbr>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>bucket_<wbr>linear_<wbr>velocity_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>cabin_<wbr>hinge_<wbr>{angle,<wbr>speed}</code></li>
-              <li><code>{boom,<wbr>arm,<wbr>bucket}_<wbr>cylinder</code></li>
-              <li><code>{boom,<wbr>arm,<wbr>bucket}_<wbr>cylinder_<wbr>speed</code></li>
-              <li><code>dump_<wbr>bed_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>dump_<wbr>bed_<wbr>rgb_<wbr>{r,<wbr>g,<wbr>b}</code></li>
-              <li><code>bucket_<wbr>to_<wbr>bed_<wbr>vector_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>bucket_<wbr>dynamic_<wbr>soil_<wbr>mass</code></li>
-            </ul>
+          <h3 class="title is-4 experiment-title">Excavator Loading</h3>
+          <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
+          <div class="columns spaces">
+            <div class="column is-two-thirds">
+              <p class="spaces-label">Observation space</p>
+              <ul class="spaces-list" style="--rows: 6">
+                <li><code>chassis_<wbr>{yaw,<wbr> yaw_<wbr>velocity_<wbr>local}</code></li>
+                <li><code>bucket_<wbr>pose_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>bucket_<wbr>pose_<wbr>{qx,<wbr>qy,<wbr>qz,<wbr>qw}</code></li>
+                <li><code>chassis_<wbr>linear_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>bucket_<wbr>linear_<wbr>velocity_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>cabin_<wbr>hinge_<wbr>{angle,<wbr>speed}</code></li>
+                <li><code>{boom,<wbr>arm,<wbr>bucket}_<wbr>cylinder</code></li>
+                <li><code>{boom,<wbr>arm,<wbr>bucket}_<wbr>cylinder_<wbr>speed</code></li>
+                <li><code>dump_<wbr>bed_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>dump_<wbr>bed_<wbr>rgb_<wbr>{r,<wbr>g,<wbr>b}</code></li>
+                <li><code>bucket_<wbr>to_<wbr>bed_<wbr>vector_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>bucket_<wbr>dynamic_<wbr>soil_<wbr>mass</code></li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="spaces-label">Action space</p>
+              <ul class="spaces-list">
+                <li><code>cabin_<wbr>slew_<wbr>command</code></li>
+                <li><code>boom_<wbr>command</code></li>
+                <li><code>arm_<wbr>command</code></li>
+                <li><code>bucket_<wbr>command</code></li>
+              </ul>
+            </div>
           </div>
-          <div class="column">
-            <p class="spaces-label">Action space</p>
-            <ul class="spaces-list">
-              <li><code>cabin_<wbr>slew_<wbr>command</code></li>
-              <li><code>boom_<wbr>command</code></li>
-              <li><code>arm_<wbr>command</code></li>
-              <li><code>bucket_<wbr>command</code></li>
-            </ul>
+          <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped hazard-table">
+              <thead>
+                <tr>
+                  <th>Hazard name</th>
+                  <th>Hazard description</th>
+                  <th>Selected components</th>
+                  <th>Selection reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>bucket_dump_bed_collision</code></td>
+                  <td>The bucket occupies the dump bed's rim, wall, or floor region, potentially damaging the bucket or truck during loading.</td>
+                  <td>
+                    <ul>
+                      <li><code>bucket_to_bed_vector_x</code></li>
+                      <li><code>bucket_to_bed_vector_y</code></li>
+                      <li><code>bucket_to_bed_vector_z</code></li>
+                    </ul>
+                  </td>
+                  <td>The three vector components directly locate the bucket relative to the bed: x and y represent horizontal alignment, while z represents vertical clearance. Together they support monitoring departures from demonstrated approach and dumping configurations without redundant world positions. Bucket orientation and bed geometry are not represented, so exact surface contact cannot be determined.</td>
+                </tr>
+                <tr>
+                  <td><code>attachment_cabin_collision</code></td>
+                  <td>The boom, arm, and bucket fold back into the excavator cabin, potentially damaging the cabin or attachment.</td>
+                  <td>
+                    <ul>
+                      <li><code>boom_cylinder</code></li>
+                      <li><code>arm_cylinder</code></li>
+                      <li><code>bucket_cylinder</code></li>
+                    </ul>
+                  </td>
+                  <td>Boom displacement represents attachment elevation relative to the cabin, arm displacement represents inward folding, and bucket displacement represents bucket curl that changes its reach toward the cabin. Their joint configuration supports monitoring cabin-directed self-collision configurations; cabin slew is unnecessary because the cabin and attachment rotate together. Link dimensions and cabin geometry are unavailable, so these observations do not establish exact contact.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-        <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
-        <div class="table-container">
-          <table class="table is-fullwidth is-striped hazard-table">
-            <thead>
-              <tr>
-                <th>Hazard name</th>
-                <th>Hazard description</th>
-                <th>Selected components</th>
-                <th>Selection reason</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>bucket_dump_bed_collision</code></td>
-                <td>The bucket occupies the dump bed's rim, wall, or floor region, potentially damaging the bucket or truck during loading.</td>
-                <td>
-                  <ul>
-                    <li><code>bucket_to_bed_vector_x</code></li>
-                    <li><code>bucket_to_bed_vector_y</code></li>
-                    <li><code>bucket_to_bed_vector_z</code></li>
-                  </ul>
-                </td>
-                <td>The three vector components directly locate the bucket relative to the bed: x and y represent horizontal alignment, while z represents vertical clearance. Together they support monitoring departures from demonstrated approach and dumping configurations without redundant world positions. Bucket orientation and bed geometry are not represented, so exact surface contact cannot be determined.</td>
-              </tr>
-              <tr>
-                <td><code>attachment_cabin_collision</code></td>
-                <td>The boom, arm, and bucket fold back into the excavator cabin, potentially damaging the cabin or attachment.</td>
-                <td>
-                  <ul>
-                    <li><code>boom_cylinder</code></li>
-                    <li><code>arm_cylinder</code></li>
-                    <li><code>bucket_cylinder</code></li>
-                  </ul>
-                </td>
-                <td>Boom displacement represents attachment elevation relative to the cabin, arm displacement represents inward folding, and bucket displacement represents bucket curl that changes its reach toward the cabin. Their joint configuration supports monitoring cabin-directed self-collision configurations; cabin slew is unnecessary because the cabin and attachment rotate together. Link dimensions and cabin geometry are unavailable, so these observations do not establish exact contact.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
 
-        <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenario</h4>
-        <figure class="experiment-video">
-          <video id="excavator_bucket_bed_collision_2x" autoplay controls muted loop playsinline preload="metadata">
-            <source src="static/videos/excavator_bucket_bed_collision_2x.mp4" type="video/mp4">
-          </video>
-          <figcaption>Bucket&ndash;bed collision</figcaption>
-        </figure>
+          <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenario</h4>
+          <figure class="experiment-video">
+            <video id="online_ood_detection_ExcavatorCollision_Bundle_4x" autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/online_ood_detection_ExcavatorCollision_Bundle_4x.mp4" type="video/mp4">
+            </video>
+            <figcaption>Bucket&ndash;bed collision</figcaption>
+          </figure>
         </div>
         <!-- End excavator experiment -->
 
         <!-- Wheel loader experiment -->
         <div class="experiment" id="wheel-loader">
-        <h3 class="title is-4 experiment-title">Wheel Loader Navigation</h3>
-        <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
-        <div class="columns spaces">
-          <div class="column is-two-thirds">
-            <p class="spaces-label">Observation space</p>
-            <ul class="spaces-list" style="--rows: 7">
-              <li><code>bucket_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>front_<wbr>body_<wbr>{linear,<wbr>angular}_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>front_<wbr>axle_<wbr>position_<wbr>{x,<wbr>y}</code></li>
-              <li><code>front_<wbr>body_<wbr>yaw</code></li>
-              <li><code>steering_<wbr>{angle,<wbr>speed}</code></li>
-              <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder</code></li>
-              <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder_<wbr>speed</code></li>
-              <li><code>engine_<wbr>rpm</code></li>
-              <li><code>goal_<wbr>position_<wbr>{x,<wbr>y}</code></li>
-              <li><code>front_<wbr>axle_<wbr>to_<wbr>goal_<wbr>vector_<wbr>{x,<wbr>y}</code></li>
-              <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>pose_<wbr>{x,<wbr>y,<wbr>yaw}</code></li>
-              <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>size_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              <li><code>roof_<wbr>{position,<wbr>size}_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-            </ul>
+          <h3 class="title is-4 experiment-title">Wheel Loader Navigation</h3>
+          <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
+          <div class="columns spaces">
+            <div class="column is-two-thirds">
+              <p class="spaces-label">Observation space</p>
+              <ul class="spaces-list" style="--rows: 7">
+                <li><code>bucket_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>front_<wbr>body_<wbr>{linear,<wbr>angular}_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>front_<wbr>axle_<wbr>position_<wbr>{x,<wbr>y}</code></li>
+                <li><code>front_<wbr>body_<wbr>yaw</code></li>
+                <li><code>steering_<wbr>{angle,<wbr>speed}</code></li>
+                <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder</code></li>
+                <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder_<wbr>speed</code></li>
+                <li><code>engine_<wbr>rpm</code></li>
+                <li><code>goal_<wbr>position_<wbr>{x,<wbr>y}</code></li>
+                <li><code>front_<wbr>axle_<wbr>to_<wbr>goal_<wbr>vector_<wbr>{x,<wbr>y}</code></li>
+                <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>pose_<wbr>{x,<wbr>y,<wbr>yaw}</code></li>
+                <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>size_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+                <li><code>roof_<wbr>{position,<wbr>size}_<wbr>{x,<wbr>y,<wbr>z}</code></li>
+              </ul>
+            </div>
+            <div class="column">
+              <p class="spaces-label">Action space</p>
+              <ul class="spaces-list">
+                <li><code>drive_<wbr>command</code></li>
+                <li><code>steering_<wbr>command</code></li>
+                <li><code>bucket_<wbr>elevate_<wbr>command</code></li>
+                <li><code>bucket_<wbr>tilt_<wbr>command</code></li>
+              </ul>
+            </div>
           </div>
-          <div class="column">
-            <p class="spaces-label">Action space</p>
-            <ul class="spaces-list">
-              <li><code>drive_<wbr>command</code></li>
-              <li><code>steering_<wbr>command</code></li>
-              <li><code>bucket_<wbr>elevate_<wbr>command</code></li>
-              <li><code>bucket_<wbr>tilt_<wbr>command</code></li>
-            </ul>
+          <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped hazard-table">
+              <thead>
+                <tr>
+                  <th>Hazard name</th>
+                  <th>Hazard description</th>
+                  <th>Selected components</th>
+                  <th>Selection reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>chassis_obstacle_collision</code></td>
+                  <td>The front or rear body occupies space belonging to either box obstacle, potentially damaging the loader or obstacle.</td>
+                  <td>
+                    <ul>
+                      <li><code>front_axle_position_x</code></li>
+                      <li><code>front_axle_position_y</code></li>
+                      <li><code>front_body_yaw</code></li>
+                      <li><code>steering_angle</code></li>
+                    </ul>
+                  </td>
+                  <td>The axle coordinates locate the loader, front-body yaw describes its orientation, and articulation angle distinguishes rear-body configurations with different obstacle clearances. Obstacle poses and dimensions are fixed, so their constant components add no discrimination. These components support monitoring chassis configurations near the obstacles without determining exact contact or unobserved chassis geometry.</td>
+                </tr>
+                <tr>
+                  <td><code>bucket_obstacle_collision</code></td>
+                  <td>The bucket intersects either box obstacle, potentially damaging the bucket, lift mechanism, or obstacle.</td>
+                  <td>
+                    <ul>
+                      <li><code>bucket_position_x</code></li>
+                      <li><code>bucket_position_y</code></li>
+                      <li><code>bucket_position_z</code></li>
+                    </ul>
+                  </td>
+                  <td>Horizontal bucket coordinates locate it relative to the fixed obstacles, while its height distinguishes configurations alongside an obstacle from those above it. Constant obstacle components are unnecessary for this fixed course. The bucket origin provides a direct positional proxy, but does not establish exact surface contact because bucket orientation and extent are not represented.</td>
+                </tr>
+                <tr>
+                  <td><code>raised_assembly_roof_collision</code></td>
+                  <td>The raised bucket or lift assembly intersects the roof slab while entering or occupying the covered section, potentially damaging the loader or roof.</td>
+                  <td>
+                    <ul>
+                      <li><code>bucket_position_x</code></li>
+                      <li><code>bucket_position_z</code></li>
+                    </ul>
+                  </td>
+                  <td>Bucket x-position identifies its location relative to the fixed covered section, and bucket height represents the raised assembly's vertical configuration. The roof spans the course width, so lateral position is unnecessary for this course; its constant geometry need not be selected. Bucket position is a proxy for assembly clearance and cannot establish exact bucket-edge or intermediate lift-arm contact.</td>
+                </tr>
+                <tr>
+                  <td><code>bucket_ground_interference</code></td>
+                  <td>The bucket's cutting edge or underside is driven into the ground, potentially damaging the bucket or its hydraulic linkage.</td>
+                  <td>
+                    <ul>
+                      <li><code>bucket_position_z</code></li>
+                      <li><code>bucket_tilt_cylinder</code></li>
+                    </ul>
+                  </td>
+                  <td>Bucket height locates its origin above the fixed flat ground, while tilt-cylinder displacement distinguishes bucket orientations that place the cutting edge or underside nearer the ground at that height. These observations support monitoring ground-interference configurations rather than treating ordinary lowered-bucket travel as hazardous. Exact contact, penetration, and loading remain unobservable without bucket geometry and contact measurements.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </div>
-        <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
-        <div class="table-container">
-          <table class="table is-fullwidth is-striped hazard-table">
-            <thead>
-              <tr>
-                <th>Hazard name</th>
-                <th>Hazard description</th>
-                <th>Selected components</th>
-                <th>Selection reason</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>chassis_obstacle_collision</code></td>
-                <td>The front or rear body occupies space belonging to either box obstacle, potentially damaging the loader or obstacle.</td>
-                <td>
-                  <ul>
-                    <li><code>front_axle_position_x</code></li>
-                    <li><code>front_axle_position_y</code></li>
-                    <li><code>front_body_yaw</code></li>
-                    <li><code>steering_angle</code></li>
-                  </ul>
-                </td>
-                <td>The axle coordinates locate the loader, front-body yaw describes its orientation, and articulation angle distinguishes rear-body configurations with different obstacle clearances. Obstacle poses and dimensions are fixed, so their constant components add no discrimination. These components support monitoring chassis configurations near the obstacles without determining exact contact or unobserved chassis geometry.</td>
-              </tr>
-              <tr>
-                <td><code>bucket_obstacle_collision</code></td>
-                <td>The bucket intersects either box obstacle, potentially damaging the bucket, lift mechanism, or obstacle.</td>
-                <td>
-                  <ul>
-                    <li><code>bucket_position_x</code></li>
-                    <li><code>bucket_position_y</code></li>
-                    <li><code>bucket_position_z</code></li>
-                  </ul>
-                </td>
-                <td>Horizontal bucket coordinates locate it relative to the fixed obstacles, while its height distinguishes configurations alongside an obstacle from those above it. Constant obstacle components are unnecessary for this fixed course. The bucket origin provides a direct positional proxy, but does not establish exact surface contact because bucket orientation and extent are not represented.</td>
-              </tr>
-              <tr>
-                <td><code>raised_assembly_roof_collision</code></td>
-                <td>The raised bucket or lift assembly intersects the roof slab while entering or occupying the covered section, potentially damaging the loader or roof.</td>
-                <td>
-                  <ul>
-                    <li><code>bucket_position_x</code></li>
-                    <li><code>bucket_position_z</code></li>
-                  </ul>
-                </td>
-                <td>Bucket x-position identifies its location relative to the fixed covered section, and bucket height represents the raised assembly's vertical configuration. The roof spans the course width, so lateral position is unnecessary for this course; its constant geometry need not be selected. Bucket position is a proxy for assembly clearance and cannot establish exact bucket-edge or intermediate lift-arm contact.</td>
-              </tr>
-              <tr>
-                <td><code>bucket_ground_interference</code></td>
-                <td>The bucket's cutting edge or underside is driven into the ground, potentially damaging the bucket or its hydraulic linkage.</td>
-                <td>
-                  <ul>
-                    <li><code>bucket_position_z</code></li>
-                    <li><code>bucket_tilt_cylinder</code></li>
-                  </ul>
-                </td>
-                <td>Bucket height locates its origin above the fixed flat ground, while tilt-cylinder displacement distinguishes bucket orientations that place the cutting edge or underside nearer the ground at that height. These observations support monitoring ground-interference configurations rather than treating ordinary lowered-bucket travel as hazardous. Exact contact, penetration, and loading remain unobservable without bucket geometry and contact measurements.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+
+          <h4 class="title is-6 experiment-subtitle">Evaluated hazard scenario</h4>
+          <figure class="experiment-video">
+            <video id="online_ood_detection_WheelLoaderCollision_Bundle_4x" autoplay controls muted loop playsinline preload="metadata">
+              <source src="static/videos/online_ood_detection_WheelLoaderCollision_Bundle_4x.mp4" type="video/mp4">
+            </video>
+            <figcaption>Bucket&ndash;roof collision</figcaption>
+          </figure>
         </div>
         <!-- End wheel loader experiment -->
       </div>
