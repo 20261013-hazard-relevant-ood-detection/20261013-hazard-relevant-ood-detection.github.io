@@ -568,9 +568,11 @@
             An excavator digs the ground and loads the excavated soil onto a bed.
             The position and color of the bed are randomized in each episode.
           </p>
-          <figure class="paper-figure">
-            <img src="static/images/excavator_task.jpg" width="1547" height="328" loading="lazy" alt="Excavator loading task in four steps: start, excavate, carry, and dump into the bed. The excavate, carry, and dump steps repeat.">
-            <figcaption>The excavator begins from the initial configuration, excavates soil, carries the excavated material to the dump bed, and dumps it into the bed. The excavate&ndash;carry&ndash;dump sequence is then repeated.</figcaption>
+          <figure class="paper-figure is-narrow">
+            <video id="excavator_rule_based_controller_4x" data-autoplay-in-view controls muted loop playsinline preload="metadata" aria-label="Expert demonstration of the excavator loading task by the rule-based controller, played at 4x speed">
+              <source src="static/videos/excavator_rule_based_controller_4x.mp4#t=0.05" type="video/mp4">
+            </video>
+            <figcaption>Expert demonstration by the rule-based controller (4x speed): the excavator repeatedly excavates soil at randomly sampled locations and carries it to the dump bed.</figcaption>
           </figure>
 
           <h4 class="title is-6 experiment-subtitle">Evaluated scenarios</h4>
@@ -774,9 +776,11 @@
             A wheel loader drives from a start position to a goal on flat ground while avoiding two box obstacles and passing under a tunnel roof, whose underside is 1.7&nbsp;m above the ground.
             During travel, the expert controller repeatedly raises and lowers the bucket, and it lowers the bucket before the wheel loader passes under the roof.
           </p>
-          <figure class="paper-figure">
-            <img src="static/images/wheel_loader_task.png" width="1299" height="179" loading="lazy" alt="Left: a wheel loader passing under the tunnel roof with the bucket lowered, next to two red box obstacles and a green goal marker. Right: the raised bucket colliding with the roof.">
-            <figcaption>Left: the wheel loader passes under the tunnel roof with the bucket lowered, as in the expert data; the red boxes are the obstacles, and the green disk is the goal. Right: the raised bucket collides with the tunnel roof (hazard-relevant OOD).</figcaption>
+          <figure class="paper-figure is-narrow">
+            <video id="wheel_loader_rule_based_controller_4x" data-autoplay-in-view controls muted loop playsinline preload="metadata" aria-label="Expert demonstration of the wheel loader navigation task by the rule-based controller, played at 4x speed">
+              <source src="static/videos/wheel_loader_rule_based_controller_4x.mp4#t=0.05" type="video/mp4">
+            </video>
+            <figcaption>Expert demonstration by the rule-based controller (4x speed), which plans a collision-free path with A* search and tracks it with a pure-pursuit controller. The bucket is lowered before passing under the tunnel roof.</figcaption>
           </figure>
 
           <h4 class="title is-6 experiment-subtitle">Evaluated scenarios</h4>

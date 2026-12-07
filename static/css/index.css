@@ -644,7 +644,8 @@ code {
   max-width: 44rem;
 }
 
-.paper-figure img {
+.paper-figure img,
+.paper-figure video {
   display: block;
   width: 100%;
   height: auto;
