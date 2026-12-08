@@ -18,8 +18,8 @@
   <meta property="og:site_name" content="HROD">
   <meta property="og:title" content="HROD: Hazard-Relevant Out-of-Distribution Detection via Semantic Variable Selection">
   <meta property="og:description" content="HROD uses a vision-language model offline to select hazard-relevant observation variables, then detects hazard-relevant out-of-distribution observations online.">
-  <meta property="og:url" content="https://20261013-hazard-relevant-ood-detection.github.io/">
-  <meta property="og:image" content="https://20261013-hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg">
+  <meta property="og:url" content="https://hazard-relevant-ood-detection.github.io/">
+  <meta property="og:image" content="https://hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Bulldozer bulk-pushing task with examples of hazard-relevant and hazard-irrelevant out-of-distribution observations">
@@ -33,7 +33,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HROD: Hazard-Relevant Out-of-Distribution Detection via Semantic Variable Selection">
   <meta name="twitter:description" content="HROD uses a vision-language model offline to select hazard-relevant observation variables, then detects hazard-relevant out-of-distribution observations online.">
-  <meta name="twitter:image" content="https://20261013-hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg">
+  <meta name="twitter:image" content="https://hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg">
   <meta name="twitter:image:alt" content="Bulldozer bulk-pushing task with examples of hazard-relevant and hazard-irrelevant out-of-distribution observations">
 
   <!-- Academic/Research Specific -->
@@ -119,13 +119,13 @@
       }
     ],
     "datePublished": "2026",
-    "url": "https://20261013-hazard-relevant-ood-detection.github.io/",
-    "image": "https://20261013-hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg",
+    "url": "https://hazard-relevant-ood-detection.github.io/",
+    "image": "https://hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg",
     "keywords": ["out-of-distribution detection", "robot safety", "safety monitoring", "vision-language model", "conformal prediction", "k-nearest neighbors"],
     "abstract": "Out-of-distribution (OOD) detection based on safe expert data offers a way to identify potentially unsafe robot states without collecting hazardous demonstrations. However, conventional OOD detectors may respond to any detectable deviation from the expert-data distribution, including deviations unrelated to physical safety, thereby triggering unnecessary interventions. We propose a framework for preferentially detecting hazard-relevant OOD by using a vision-language model (VLM) to identify task-specific hazards and select the small subsets of observation variables needed to monitor them. For each identified hazard, the framework constructs a k-nearest-neighbor OOD detector from safe expert trajectories in the selected observation subspace and calibrates its threshold using conformal prediction. The VLM is used only offline, which avoids online inference latency, while the data-calibrated thresholds come with a statistical guarantee that limits false alarms when the robot operates as in the expert data. We evaluate the framework on simulated bulldozer bulk-pushing, excavator loading, and wheel loader load-carrying tasks. The proposed detectors preferentially detected OOD associated with physical hazards while reducing alarms on OOD confined to hazard-irrelevant variables.",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://20261013-hazard-relevant-ood-detection.github.io/"
+      "@id": "https://hazard-relevant-ood-detection.github.io/"
     },
     "about": [
       {
@@ -196,14 +196,17 @@
 
               <div class="column has-text-centered">
                 <div class="publication-links">
+                  <!-- TODO: After uploading the code, uncomment the Code button -->
+                  <!--
                   <span class="link-block">
-                    <a href="https://github.com/20261013-hazard-relevant-ood-detection/20261013_hazard_relevant_ood_detection.git" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <a href="https://github.com/hazard-relevant-ood-detection/hazard_relevant_ood_detection" target="_blank" class="external-link button is-normal is-rounded is-dark">
                       <span class="icon">
                         <i class="fab fa-github"></i>
                       </span>
                       <span>Code</span>
                     </a>
                   </span>
+                  -->
 
                   <!-- TODO: Update with your arXiv paper ID -->
                   <span class="link-block">
@@ -1024,7 +1027,7 @@ The environment action is a four-element vector, and each element is clipped to 
   author = {Ozaki, Ryota and Kousik, Shreyas},
   year   = {2026},
   note   = {Preprint},
-  url    = {https://20261013-hazard-relevant-ood-detection.github.io/}
+  url    = {https://hazard-relevant-ood-detection.github.io/}
 }</code></pre>
       </div>
     </section>
