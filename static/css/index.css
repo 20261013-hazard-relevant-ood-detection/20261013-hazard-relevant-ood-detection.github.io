@@ -865,6 +865,13 @@ code {
   border-radius: 8px;
 }
 
+.scenario-media figcaption {
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .scenario-tag {
   display: inline-block;
   padding: 0.15rem 0.6rem;
