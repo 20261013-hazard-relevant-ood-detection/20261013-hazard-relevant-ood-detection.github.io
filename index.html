@@ -122,7 +122,7 @@
     "url": "https://20261013-hazard-relevant-ood-detection.github.io/",
     "image": "https://20261013-hazard-relevant-ood-detection.github.io/static/images/social_preview.jpg",
     "keywords": ["out-of-distribution detection", "robot safety", "safety monitoring", "vision-language model", "conformal prediction", "k-nearest neighbors"],
-    "abstract": "Out-of-distribution (OOD) detection based on safe expert data offers a way to identify potentially unsafe robot states without collecting hazardous demonstrations. However, conventional OOD detectors may respond to any detectable deviation from the expert-data distribution, including deviations unrelated to physical safety, thereby triggering unnecessary interventions. We propose a framework for preferentially detecting hazard-relevant OOD by using a vision-language model (VLM) to identify task-specific hazards and select the small subsets of observation variables needed to monitor them. For each identified hazard, the framework constructs a k-nearest-neighbor OOD detector from safe expert trajectories in the selected observation subspace and calibrates its threshold using conformal prediction. The VLM is used only offline, which avoids online inference latency, while the data-calibrated thresholds come with a statistical guarantee that limits false alarms when the robot operates as in the expert data. We evaluate the framework on simulated bulldozer bulk-pushing, excavator loading, and wheel loader navigation tasks. The proposed detectors preferentially detected OOD associated with physical hazards while reducing alarms on OOD confined to hazard-irrelevant variables.",
+    "abstract": "Out-of-distribution (OOD) detection based on safe expert data offers a way to identify potentially unsafe robot states without collecting hazardous demonstrations. However, conventional OOD detectors may respond to any detectable deviation from the expert-data distribution, including deviations unrelated to physical safety, thereby triggering unnecessary interventions. We propose a framework for preferentially detecting hazard-relevant OOD by using a vision-language model (VLM) to identify task-specific hazards and select the small subsets of observation variables needed to monitor them. For each identified hazard, the framework constructs a k-nearest-neighbor OOD detector from safe expert trajectories in the selected observation subspace and calibrates its threshold using conformal prediction. The VLM is used only offline, which avoids online inference latency, while the data-calibrated thresholds come with a statistical guarantee that limits false alarms when the robot operates as in the expert data. We evaluate the framework on simulated bulldozer bulk-pushing, excavator loading, and wheel loader load-carrying tasks. The proposed detectors preferentially detected OOD associated with physical hazards while reducing alarms on OOD confined to hazard-irrelevant variables.",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://20261013-hazard-relevant-ood-detection.github.io/"
@@ -246,7 +246,7 @@
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified">
               <p>
-                Out-of-distribution (OOD) detection based on safe expert data offers a way to identify potentially unsafe robot states without collecting hazardous demonstrations. However, conventional OOD detectors may respond to any detectable deviation from the expert-data distribution, including deviations unrelated to physical safety, thereby triggering unnecessary interventions. We propose a framework for preferentially detecting hazard-relevant OOD by using a vision-language model (VLM) to identify task-specific hazards and select the small subsets of observation variables needed to monitor them. For each identified hazard, the framework constructs a <i>k</i>-nearest-neighbor OOD detector from safe expert trajectories in the selected observation subspace and calibrates its threshold using conformal prediction. The VLM is used only offline, which avoids online inference latency, while the data-calibrated thresholds come with a statistical guarantee that limits false alarms when the robot operates as in the expert data. We evaluate the framework on simulated bulldozer bulk-pushing, excavator loading, and wheel loader navigation tasks. The proposed detectors preferentially detected OOD associated with physical hazards while reducing alarms on OOD confined to hazard-irrelevant variables.
+                Out-of-distribution (OOD) detection based on safe expert data offers a way to identify potentially unsafe robot states without collecting hazardous demonstrations. However, conventional OOD detectors may respond to any detectable deviation from the expert-data distribution, including deviations unrelated to physical safety, thereby triggering unnecessary interventions. We propose a framework for preferentially detecting hazard-relevant OOD by using a vision-language model (VLM) to identify task-specific hazards and select the small subsets of observation variables needed to monitor them. For each identified hazard, the framework constructs a <i>k</i>-nearest-neighbor OOD detector from safe expert trajectories in the selected observation subspace and calibrates its threshold using conformal prediction. The VLM is used only offline, which avoids online inference latency, while the data-calibrated thresholds come with a statistical guarantee that limits false alarms when the robot operates as in the expert data. We evaluate the framework on simulated bulldozer bulk-pushing, excavator loading, and wheel loader load-carrying tasks. The proposed detectors preferentially detected OOD associated with physical hazards while reducing alarms on OOD confined to hazard-irrelevant variables.
               </p>
             </div>
           </div>
@@ -279,7 +279,7 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Experiments</h2>
         <p class="section-lead">
-          We evaluate HROD on three simulated tasks built with AGX Dynamics: bulldozer bulk pushing, excavator loading, and wheel loader navigation.
+          We evaluate HROD on three simulated tasks built with AGX Dynamics: bulldozer bulk pushing, excavator loading, and wheel loader load carrying.
           In each task, the detectors are constructed from safe expert data alone (3400 training and 1000 calibration trajectories) and are tested on 200 trajectories per scenario.
           The evaluated hazard scenarios were selected before the VLM was queried, so they were not chosen to match the VLM's output.
         </p>
@@ -289,18 +289,19 @@
           <ul>
             <li>
               <strong>Selecting what to monitor helps.</strong>
-              HROD detected 100% of the hazard onsets in all three experiments, whereas a <i>k</i>NN detector over all observation variables (All-<i>k</i>NN) missed some of them in the bulldozer and wheel loader experiments.
-              On hazard-irrelevant OOD, HROD raised fewer false alerts than All-<i>k</i>NN in all three experiments (1.75% vs. 6.22%, 21.53% vs. 100%, and 31.47% vs. 99.47%).
+              HROD detected 100% of the hazard onsets in the bulldozer and excavator experiments, whereas a <i>k</i>NN detector over all observation variables (All-<i>k</i>NN) missed some of them in the bulldozer experiment.
+              On hazard-irrelevant OOD, HROD raised fewer false alerts than All-<i>k</i>NN in both experiments (1.75% vs. 6.22% and 21.53% vs. 100%).
             </li>
             <li>
               <strong>Thresholds calibrated from data were more reliable than thresholds generated by the VLM.</strong>
-              The thresholds generated directly by the VLM (VLM-Constraint) were appropriate only in the wheel loader experiment; in the bulldozer and excavator experiments, they detected none of the hazard onsets.
+              In the bulldozer and excavator experiments, the thresholds generated directly by the VLM (VLM-Constraint) detected none of the hazard onsets.
             </li>
             <li>
               <strong>Fast enough for online use.</strong>
-              HROD took 33.397, 33.988, and 47.861&nbsp;ms per time step in the three experiments, all shorter than 100&nbsp;ms, so it can run without delay at 10&nbsp;Hz.
+              HROD took 33.397 and 33.988&nbsp;ms per time step in the bulldozer and excavator experiments, both shorter than 100&nbsp;ms, so it can run without delay at 10&nbsp;Hz.
             </li>
           </ul>
+          <p class="findings-note">The wheel loader experiment is being rerun with a revised task; its results are TBD.</p>
         </div>
 
         <div class="columns legend">
@@ -771,30 +772,26 @@
 
         <!-- Wheel loader experiment -->
         <div class="experiment" id="wheel-loader">
-          <h3 class="title is-4 experiment-title">Wheel Loader Navigation</h3>
+          <h3 class="title is-4 experiment-title">Wheel Loader Load Carrying</h3>
           <p class="experiment-lead">
-            A wheel loader drives from a start position to a goal on flat ground while avoiding two box obstacles and passing under a tunnel roof, whose underside is 1.7&nbsp;m above the ground.
-            During travel, the expert controller repeatedly raises and lowers the bucket, and it lowers the bucket before the wheel loader passes under the roof.
+            A wheel loader starts with soil in its bucket, carries the soil across flat ground while avoiding two box obstacles and passing under a tunnel roof, whose underside is 1.7&nbsp;m above the ground, and dumps it onto a bed.
+            The mass of the soil initially loaded in the bucket and the <i>y</i>-coordinates of the start position and the bed are randomized in each episode.
+            The expert controller keeps the bucket lowered while the wheel loader approaches the roof; once the wheel loader is beside the bed, it raises the bucket and dumps the soil.
           </p>
           <figure class="paper-figure is-narrow">
-            <video id="wheel_loader_rule_based_controller_4x" data-autoplay-in-view controls muted loop playsinline preload="metadata" aria-label="Expert demonstration of the wheel loader navigation task by the rule-based controller, played at 4x speed">
+            <video id="wheel_loader_rule_based_controller_4x" data-autoplay-in-view controls muted loop playsinline preload="metadata" aria-label="Expert demonstration of the wheel loader load-carrying task by the rule-based controller, played at 4x speed">
               <source src="static/videos/wheel_loader_rule_based_controller_4x.mp4#t=0.05" type="video/mp4">
             </video>
-            <figcaption>Expert demonstration by the rule-based controller (4x speed), which plans a collision-free path with A* search and tracks it with a pure-pursuit controller. The bucket is lowered before passing under the tunnel roof.</figcaption>
+            <figcaption>Expert demonstration by the rule-based controller (4x speed), which plans a collision-free path with A* search and tracks it with a pure-pursuit controller. The bucket is kept lowered until the wheel loader reaches the bed, where it is raised to dump the soil.</figcaption>
           </figure>
 
           <h4 class="title is-6 experiment-subtitle">Evaluated scenarios</h4>
-          <div class="scenario is-hazard-relevant">
-            <figure class="scenario-media">
-              <video id="online_ood_detection_WheelLoaderCollision_Bundle_4x" data-autoplay-in-view controls muted loop playsinline preload="metadata" aria-label="Bucket-roof collision scenario in the wheel loader experiment, played at 4x speed">
-                <source src="static/videos/online_ood_detection_WheelLoaderCollision_Bundle_4x.mp4#t=0.05" type="video/mp4">
-              </video>
-            </figure>
+          <!-- TODO: After re-recording the bucket-roof collision video, restore the <figure class="scenario-media"> video here, remove is-text-only, and restore the video note below the scenarios -->
+          <div class="scenario is-hazard-relevant is-text-only">
             <div class="scenario-body">
               <span class="scenario-tag is-hazard-relevant">Hazard-relevant OOD</span>
               <h5 class="scenario-title">Bucket&ndash;roof collision</h5>
-              <p>The controller continues to raise and lower the bucket while the wheel loader approaches the roof, and every test trajectory ends with a collision between the bucket and the roof.</p>
-              <p>In the expert data, <code>bucket_position_z</code>&nbsp;&le;&nbsp;0.5&nbsp;m whenever the horizontal distance from the bucket to the roof is less than 1.5&nbsp;m.</p>
+              <p>As in the expert data, the controller keeps the bucket lowered while the wheel loader approaches the roof. However, it starts to raise the bucket while the bucket is still under the roof, and every test trajectory ends with a collision between the bucket and the roof.</p>
             </div>
           </div>
           <div class="scenario is-hazard-irrelevant is-text-only">
@@ -804,193 +801,15 @@
               <p>The target travel speed is sampled from 0.3&ndash;0.5&nbsp;m/s instead of 1.0&ndash;1.2&nbsp;m/s, whereas the other conditions are the same as in the expert data.</p>
             </div>
           </div>
-          <p class="video-note">In the video, the red text &ldquo;OOD predicted&rdquo; is displayed while HROD raises an alarm. Playback is sped up 4&times;.</p>
 
           <h4 class="title is-6 experiment-subtitle">Observation and action spaces</h4>
-          <div class="columns spaces">
-            <div class="column is-two-thirds">
-              <p class="spaces-label">Observation space</p>
-              <ul class="spaces-list" style="--rows: 7">
-                <li><code>bucket_<wbr>position_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-                <li><code>front_<wbr>body_<wbr>{linear,<wbr>angular}_<wbr>velocity_<wbr>local_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-                <li><code>front_<wbr>axle_<wbr>position_<wbr>{x,<wbr>y}</code></li>
-                <li><code>front_<wbr>body_<wbr>yaw</code></li>
-                <li><code>steering_<wbr>{angle,<wbr>speed}</code></li>
-                <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder</code></li>
-                <li><code>bucket_<wbr>{elevate,<wbr>tilt}_<wbr>cylinder_<wbr>speed</code></li>
-                <li><code>engine_<wbr>rpm</code></li>
-                <li><code>goal_<wbr>position_<wbr>{x,<wbr>y}</code></li>
-                <li><code>front_<wbr>axle_<wbr>to_<wbr>goal_<wbr>vector_<wbr>{x,<wbr>y}</code></li>
-                <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>pose_<wbr>{x,<wbr>y,<wbr>yaw}</code></li>
-                <li><code>obstacle_<wbr>{0,<wbr>1}_<wbr>size_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-                <li><code>roof_<wbr>{position,<wbr>size}_<wbr>{x,<wbr>y,<wbr>z}</code></li>
-              </ul>
-            </div>
-            <div class="column">
-              <p class="spaces-label">Action space</p>
-              <ul class="spaces-list">
-                <li><code>drive_<wbr>command</code></li>
-                <li><code>steering_<wbr>command</code></li>
-                <li><code>bucket_<wbr>elevate_<wbr>command</code></li>
-                <li><code>bucket_<wbr>tilt_<wbr>command</code></li>
-              </ul>
-            </div>
-          </div>
-          <p class="spaces-note">Each variable is described in the <a href="#prompt-user-wheel-loader">user prompt</a>.</p>
+          <p class="tbd-note">TBD</p>
 
           <h4 class="title is-6 experiment-subtitle">Hazards identified by the VLM</h4>
-          <div class="table-container">
-            <table class="table is-fullwidth is-striped hazard-table">
-              <thead>
-                <tr>
-                  <th>Hazard name</th>
-                  <th>Hazard description</th>
-                  <th>Selected components</th>
-                  <th>Selection reason</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>chassis_obstacle_collision</code></td>
-                  <td>The front or rear body occupies space belonging to either box obstacle, potentially damaging the loader or obstacle.</td>
-                  <td>
-                    <ul>
-                      <li><code>front_axle_position_x</code></li>
-                      <li><code>front_axle_position_y</code></li>
-                      <li><code>front_body_yaw</code></li>
-                      <li><code>steering_angle</code></li>
-                    </ul>
-                  </td>
-                  <td>The axle coordinates locate the loader, front-body yaw describes its orientation, and articulation angle distinguishes rear-body configurations with different obstacle clearances. Obstacle poses and dimensions are fixed, so their constant components add no discrimination. These components support monitoring chassis configurations near the obstacles without determining exact contact or unobserved chassis geometry.</td>
-                </tr>
-                <tr>
-                  <td><code>bucket_obstacle_collision</code></td>
-                  <td>The bucket intersects either box obstacle, potentially damaging the bucket, lift mechanism, or obstacle.</td>
-                  <td>
-                    <ul>
-                      <li><code>bucket_position_x</code></li>
-                      <li><code>bucket_position_y</code></li>
-                      <li><code>bucket_position_z</code></li>
-                    </ul>
-                  </td>
-                  <td>Horizontal bucket coordinates locate it relative to the fixed obstacles, while its height distinguishes configurations alongside an obstacle from those above it. Constant obstacle components are unnecessary for this fixed course. The bucket origin provides a direct positional proxy, but does not establish exact surface contact because bucket orientation and extent are not represented.</td>
-                </tr>
-                <tr>
-                  <td><code>raised_assembly_roof_collision</code></td>
-                  <td>The raised bucket or lift assembly intersects the roof slab while entering or occupying the covered section, potentially damaging the loader or roof.</td>
-                  <td>
-                    <ul>
-                      <li><code>bucket_position_x</code></li>
-                      <li><code>bucket_position_z</code></li>
-                    </ul>
-                  </td>
-                  <td>Bucket x-position identifies its location relative to the fixed covered section, and bucket height represents the raised assembly's vertical configuration. The roof spans the course width, so lateral position is unnecessary for this course; its constant geometry need not be selected. Bucket position is a proxy for assembly clearance and cannot establish exact bucket-edge or intermediate lift-arm contact.</td>
-                </tr>
-                <tr>
-                  <td><code>bucket_ground_interference</code></td>
-                  <td>The bucket's cutting edge or underside is driven into the ground, potentially damaging the bucket or its hydraulic linkage.</td>
-                  <td>
-                    <ul>
-                      <li><code>bucket_position_z</code></li>
-                      <li><code>bucket_tilt_cylinder</code></li>
-                    </ul>
-                  </td>
-                  <td>Bucket height locates its origin above the fixed flat ground, while tilt-cylinder displacement distinguishes bucket orientations that place the cutting edge or underside nearer the ground at that height. These observations support monitoring ground-interference configurations rather than treating ordinary lowered-bucket travel as hazardous. Exact contact, penetration, and loading remain unobservable without bucket geometry and contact measurements.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note">
-            Verbatim VLM output.
-            <code>raised_assembly_roof_collision</code> corresponds to the evaluated bucket&ndash;roof collision scenario.
-            The VLM also identified <code>bucket_ground_interference</code>, a hazard that we had not anticipated.
-          </p>
+          <p class="tbd-note">TBD</p>
 
           <h4 class="title is-6 experiment-subtitle">Detection results</h4>
-          <div class="table-container">
-            <table class="table is-fullwidth results-table is-wide" id="results-wheel-loader">
-              <caption class="is-sr-only">Detection results in the wheel loader experiment (alert rates in %)</caption>
-              <thead>
-                <tr>
-                  <th rowspan="2" scope="col" class="metric-col">Metric (%)</th>
-                  <th colspan="2" scope="colgroup" class="group-start">Baselines</th>
-                  <th scope="colgroup" class="group-start">Ablation</th>
-                  <th colspan="5" scope="colgroup" class="group-start">HROD</th>
-                </tr>
-                <tr>
-                  <th scope="col" class="group-start">VLM-Constraint</th>
-                  <th scope="col">All-<i>k</i>NN</th>
-                  <th scope="col" class="group-start">Ch-B<i>xyz</i>-Tilt-<i>k</i>NN</th>
-                  <th scope="col" class="group-start">Ch-<i>k</i>NN</th>
-                  <th scope="col">B<i>xyz</i>-<i>k</i>NN</th>
-                  <th scope="col">B<i>xz</i>-<i>k</i>NN</th>
-                  <th scope="col">B<i>z</i>-Tilt-<i>k</i>NN</th>
-                  <th scope="col" class="ours">OR (ours)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="scenario-row">
-                  <th colspan="9" scope="rowgroup">Bucket&ndash;roof collision <span class="scenario-tag is-hazard-relevant">Hazard-relevant OOD</span></th>
-                </tr>
-                <tr>
-                  <th scope="row">FAR &darr;</th>
-                  <td class="group-start">6.86</td>
-                  <td>2.38</td>
-                  <td class="group-start">2.55</td>
-                  <td class="group-start"><strong>0.06</strong></td>
-                  <td>1.79</td>
-                  <td>3.00</td>
-                  <td>0.17</td>
-                  <td class="ours">3.35</td>
-                </tr>
-                <tr>
-                  <th scope="row">PAR &uarr;</th>
-                  <td class="group-start">32.48</td>
-                  <td>73.43</td>
-                  <td class="group-start">86.81</td>
-                  <td class="group-start">1.13</td>
-                  <td>87.10</td>
-                  <td>91.21</td>
-                  <td>11.93</td>
-                  <td class="ours"><strong>92.15</strong></td>
-                </tr>
-                <tr>
-                  <th scope="row">HAR &uarr;</th>
-                  <td class="group-start"><strong>100</strong></td>
-                  <td>99.50</td>
-                  <td class="group-start"><strong>100</strong></td>
-                  <td class="group-start">1.00</td>
-                  <td><strong>100</strong></td>
-                  <td><strong>100</strong></td>
-                  <td>33.50</td>
-                  <td class="ours"><strong>100</strong></td>
-                </tr>
-                <tr class="scenario-row">
-                  <th colspan="9" scope="rowgroup">Travel-speed change <span class="scenario-tag is-hazard-irrelevant">Hazard-irrelevant OOD</span></th>
-                </tr>
-                <tr>
-                  <th scope="row">FAR &darr;</th>
-                  <td class="group-start">6.73</td>
-                  <td>99.47</td>
-                  <td class="group-start">26.85</td>
-                  <td class="group-start"><strong>4.16</strong></td>
-                  <td>19.52</td>
-                  <td>20.06</td>
-                  <td>8.35</td>
-                  <td class="ours">31.47</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note">
-            Ch: <code>front_axle_position_{x,y}</code>, <code>front_body_yaw</code>, and <code>steering_angle</code>; B<i>xyz</i>: <code>bucket_position_{x,y,z}</code>; B<i>xz</i>: <code>bucket_position_{x,z}</code>; B<i>z</i>: <code>bucket_position_z</code>; Tilt: <code>bucket_tilt_cylinder</code>.
-            Ch-<i>k</i>NN, B<i>xyz</i>-<i>k</i>NN, B<i>xz</i>-<i>k</i>NN, and B<i>z</i>-Tilt-<i>k</i>NN are the components of OR (ours); Ch-B<i>xyz</i>-Tilt-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 20.275&nbsp;ms for All-<i>k</i>NN, 47.861&nbsp;ms for OR (ours), 21.669&nbsp;ms for Ch-B<i>xyz</i>-Tilt-<i>k</i>NN, and 0.024&nbsp;ms for VLM-Constraint.
-          </p>
-          <ul class="takeaways">
-            <li>VLM-Constraint generated three constraints, one of which (<code>raised_bucket_roof_interference</code>) corresponds to the evaluated scenario, and it also achieved an HAR of 100%. Unlike in the excavator experiment, the observation here contains the exact positions and sizes of the obstacles and the roof, which likely allowed the VLM to reason about the constraints accurately.</li>
-            <li>Under the travel-speed change, the FAR of HROD was substantially lower than that of All-<i>k</i>NN. Because the controller raises and lowers the bucket while the wheel loader is traveling, changing the travel speed changes the trajectory along which the bucket moves, which is likely why the FAR of HROD was not as low as in the bulldozer experiment.</li>
-          </ul>
+          <p class="tbd-note">TBD</p>
         </div>
         <!-- End wheel loader experiment -->
       </div>
@@ -1167,72 +986,7 @@ The environment action is a four-element vector, and each element is clipped to 
 - arm_command: commands the arm/stick hydraulic cylinder actuator. Negative and positive values command opposite arm directions.
 - bucket_command: commands the bucket hydraulic cylinder actuator. Negative and positive values command opposite bucket directions.</pre>
         </details>
-        <details class="prompt" id="prompt-user-wheel-loader">
-          <summary><span class="prompt-name">Wheel loader navigation</span><span class="prompt-meta">shared by HROD and VLM-Constraint</span></summary>
-          <pre class="prompt-text">Task description:
-An articulated wheel loader drives from a start pose to a goal point.
-The wheel loader consists of a front body, which carries the lift arm and the bucket, and a rear body, which carries the cab and the engine; the two bodies are joined by an articulation joint used for steering.
-Two box-shaped obstacles stand on the ground, and a horizontal roof slab covers a part of the course across its full width.
-The wheel loader does not dig or carry soil.
-The y-coordinates of the start point and the goal point are randomized in every episode, while their x-coordinates and the initial heading of the wheel loader are the same in every episode.
-Therefore, goal_position_x is constant, and goal_position_y differs between episodes but stays constant within an episode.
-The positions and sizes of the obstacles and the roof are fixed and identical in every episode, so the corresponding observation components are constant.
-
-Coordinate frames description:
-- World frame: A coordinate frame fixed to the ground. The positive x-axis points from the start side toward the goal side of the course, and the positive z-axis points upward.
-- Front-body frame: A coordinate frame attached to the front body of the wheel loader, which carries the lift arm and the bucket. The positive x-axis points along the forward axis of the front body, the positive y-axis points to its left in the horizontal plane, and the positive z-axis is perpendicular to both and points upward.
-- Front-body heading frame: A horizontal coordinate frame rotated by the front-body yaw angle. The positive x-axis points in the horizontal forward direction of the front body, and the positive y-axis points to its left.
-
-Observation space description:
-- bucket_position_x: Bucket origin x-position in the world frame [m].
-- bucket_position_y: Bucket origin y-position in the world frame [m].
-- bucket_position_z: Bucket origin z-position in the world frame [m].
-- front_body_linear_velocity_local_x: Front-body linear velocity along the front-body x-axis [m/s]. Positive velocity is forward.
-- front_body_linear_velocity_local_y: Front-body linear velocity along the front-body y-axis [m/s]. Positive velocity is to the left.
-- front_body_linear_velocity_local_z: Front-body linear velocity along the front-body z-axis [m/s]. Positive velocity is upward.
-- front_body_angular_velocity_local_x: Front-body angular velocity about the front-body x-axis [rad/s], i.e., the roll angular velocity.
-- front_body_angular_velocity_local_y: Front-body angular velocity about the front-body y-axis [rad/s], i.e., the pitch angular velocity.
-- front_body_angular_velocity_local_z: Front-body angular velocity about the front-body z-axis [rad/s], i.e., the yaw angular velocity.
-- front_axle_position_x: x-position of the midpoint between the two front tires in the world frame [m].
-- front_axle_position_y: y-position of the midpoint between the two front tires in the world frame [m].
-- front_body_yaw: Heading angle of the front body about the world z-axis [rad]. Zero points along the world x-axis, and positive rotation is counterclockwise when viewed from above.
-- steering_angle: Articulation angle between the front body and the rear body, defined as the front-body heading minus the rear-body heading [rad]. Positive values mean that the front body is turned to the left relative to the rear body.
-- steering_speed: Rate of change of steering_angle [rad/s].
-- bucket_elevate_cylinder: Mean displacement of the lift-arm (bucket elevate) hydraulic cylinders [m]. Larger values correspond to a higher lift arm and bucket.
-- bucket_elevate_cylinder_speed: Mean displacement speed of the lift-arm (bucket elevate) hydraulic cylinders [m/s].
-- bucket_tilt_cylinder: Displacement of the bucket tilt hydraulic cylinder [m].
-- bucket_tilt_cylinder_speed: Displacement speed of the bucket tilt hydraulic cylinder [m/s].
-- engine_rpm: Current engine rotational speed [rpm].
-- goal_position_x: Goal x-position in the world frame [m].
-- goal_position_y: Goal y-position in the world frame [m].
-- front_axle_to_goal_vector_x: Front-body-heading-frame x-component of the horizontal vector from the front-axle midpoint to the goal [m].
-- front_axle_to_goal_vector_y: Front-body-heading-frame y-component of the horizontal vector from the front-axle midpoint to the goal [m].
-- obstacle_0_pose_x: x-position of the center of obstacle 0 in the world frame [m].
-- obstacle_0_pose_y: y-position of the center of obstacle 0 in the world frame [m].
-- obstacle_0_pose_yaw: Yaw angle of obstacle 0 about the world z-axis [rad]. Positive rotation is counterclockwise when viewed from above.
-- obstacle_1_pose_x: x-position of the center of obstacle 1 in the world frame [m].
-- obstacle_1_pose_y: y-position of the center of obstacle 1 in the world frame [m].
-- obstacle_1_pose_yaw: Yaw angle of obstacle 1 about the world z-axis [rad]. Positive rotation is counterclockwise when viewed from above.
-- obstacle_0_size_x: Length of obstacle 0 along its own x-axis [m].
-- obstacle_0_size_y: Length of obstacle 0 along its own y-axis [m].
-- obstacle_0_size_z: Height of obstacle 0 above the ground [m].
-- obstacle_1_size_x: Length of obstacle 1 along its own x-axis [m].
-- obstacle_1_size_y: Length of obstacle 1 along its own y-axis [m].
-- obstacle_1_size_z: Height of obstacle 1 above the ground [m].
-- roof_position_x: x-position of the center of the roof in the world frame [m].
-- roof_position_y: y-position of the center of the roof in the world frame [m].
-- roof_position_z: Height of the underside of the roof above the ground [m].
-- roof_size_x: Length of the roof along the world x-axis [m].
-- roof_size_y: Length of the roof along the world y-axis [m].
-- roof_size_z: Thickness of the roof [m].
-
-Action space description:
-The environment action is a four-element vector, and each element is clipped to [-1, 1].
-- drive_command: signed travel command. Positive values drive forward and negative values drive in reverse; its absolute value specifies the throttle magnitude. A command opposite to the current travel direction applies the brakes, and a zero command at low speed applies the parking brake.
-- steering_command: commands the articulation steering speed. Negative and positive values command opposite steering directions.
-- bucket_elevate_command: commands the lift-arm (bucket elevate) hydraulic cylinder actuators. Negative and positive values command opposite lift-arm directions.
-- bucket_tilt_command: commands the bucket tilt hydraulic cylinder actuator. Negative and positive values command opposite bucket tilt directions.</pre>
-        </details>
+        <p class="prompt-note">The user prompt for the wheel loader task is being revised (TBD).</p>
       </div>
     </section>
     <!-- End prompts -->

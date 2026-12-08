@@ -724,6 +724,13 @@ code {
   color: var(--text-primary);
 }
 
+.findings-note {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
 /* Experiments: compared methods and metrics */
 .legend-title {
   margin-bottom: 0.25rem;
@@ -1150,7 +1157,27 @@ code {
   font-size: 0.85rem;
 }
 
+/* Placeholder for content that is not yet available */
+.tbd-note {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: var(--background-secondary);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius);
+}
+
 /* Prompts */
+.prompt-note {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
 .prompt-group-title {
   margin: 2rem 0 0.75rem;
   color: var(--text-primary);
