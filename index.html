@@ -235,7 +235,8 @@
         </figure>
         <p class="tldr">
           <strong>Not every deviation from safe expert data is dangerous.</strong>
-          HROD preferentially detects out-of-distribution (OOD) observations that are relevant to physical hazards, such as exceeding the safe pitch angle or overrunning a cliff edge, while reducing alarms on hazard-irrelevant OOD, such as noise in the engine speed.
+          From the standpoint of hazard avoidance, emergency stops or interventions need to be triggered only for hazard-relevant out-of-distribution (OOD) observations, such as exceeding the safe pitch angle or overrunning a cliff edge; triggering them for hazard-irrelevant OOD, such as noise in the engine speed, makes the system overly conservative.
+          HROD preferentially detects hazard-relevant OOD while reducing alarms on hazard-irrelevant OOD.
         </p>
       </div>
     </section>
