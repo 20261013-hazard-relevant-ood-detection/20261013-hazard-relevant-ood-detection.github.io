@@ -312,8 +312,8 @@
           <div class="column">
             <h3 class="legend-title">Compared methods</h3>
             <dl>
-              <dt>OR (ours)</dt>
-              <dd>HROD: the logical OR of the hazard-specific <i>k</i>NN detectors.</dd>
+              <dt>HROD (ours)</dt>
+              <dd>The logical OR of the hazard-specific <i>k</i>NN detectors; labeled &ldquo;OR (ours)&rdquo; in the result tables.</dd>
               <dt>Merged-detector ablation</dt>
               <dd>A single <i>k</i>NN detector over the union of all VLM-selected variables.</dd>
               <dt>All-<i>k</i>NN (baseline)</dt>
@@ -557,8 +557,8 @@
           </div>
           <p class="table-note">
             <i>xz</i>: <code>position_{x,z}</code>; <i>&theta;</i>: <code>orientation_pitch</code>.
-            <i>xz</i>-<i>k</i>NN and <i>&theta;</i>-<i>k</i>NN are the components of OR (ours); <i>xz</i>-<i>&theta;</i>-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 35.899&nbsp;ms for All-<i>k</i>NN, 33.397&nbsp;ms for OR (ours), 22.697&nbsp;ms for <i>xz</i>-<i>&theta;</i>-<i>k</i>NN, and 0.002&nbsp;ms for VLM-Constraint.
+            <i>xz</i>-<i>k</i>NN and <i>&theta;</i>-<i>k</i>NN are the components of HROD (ours); <i>xz</i>-<i>&theta;</i>-<i>k</i>NN is the merged-detector ablation.
+            Computation time per time step: 35.899&nbsp;ms for All-<i>k</i>NN, 33.397&nbsp;ms for HROD (ours), 22.697&nbsp;ms for <i>xz</i>-<i>&theta;</i>-<i>k</i>NN, and 0.002&nbsp;ms for VLM-Constraint.
           </p>
           <ul class="takeaways">
             <li>VLM-Constraint generated a single constraint, |<code>orientation_pitch</code>|&nbsp;&le;&nbsp;60&deg;, although the hazard begins at 51.45&deg;, and it generated no constraint for the cliff edge. It therefore detected none of the hazards; its FAR of zero merely indicates that it did not respond to any of the test observations.</li>
@@ -760,8 +760,8 @@
           </div>
           <p class="table-note">
             BtB: <code>bucket_to_bed_vector_{x,y,z}</code>; Cyl: <code>{boom,arm,bucket}_cylinder</code>.
-            BtB-<i>k</i>NN and Cyl-<i>k</i>NN are the components of OR (ours); BtB-Cyl-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 71.412&nbsp;ms for All-<i>k</i>NN, 33.988&nbsp;ms for OR (ours), 22.597&nbsp;ms for BtB-Cyl-<i>k</i>NN, and 0.003&nbsp;ms for VLM-Constraint.
+            BtB-<i>k</i>NN and Cyl-<i>k</i>NN are the components of HROD (ours); BtB-Cyl-<i>k</i>NN is the merged-detector ablation.
+            Computation time per time step: 71.412&nbsp;ms for All-<i>k</i>NN, 33.988&nbsp;ms for HROD (ours), 22.597&nbsp;ms for BtB-Cyl-<i>k</i>NN, and 0.003&nbsp;ms for VLM-Constraint.
           </p>
           <div class="takeaways-with-figure">
             <ul class="takeaways">
@@ -1036,12 +1036,12 @@
           </div>
           <p class="table-note">
             Ch: <code>front_axle_position_{x,y}</code>, <code>front_body_yaw</code>, and <code>steering_angle</code>; B<i>xyz</i>: <code>bucket_position_{x,y,z}</code>; B<i>xz</i>: <code>bucket_position_{x,z}</code>; B<i>z</i>: <code>bucket_position_z</code>; Tilt: <code>bucket_tilt_cylinder</code>; BtB: <code>bucket_to_bed_vector_{x,y,z}</code>; AtG: <code>front_axle_to_goal_vector_{x,y}</code>; Yaw: <code>front_body_yaw</code>.
-            Ch-<i>k</i>NN, B<i>xyz</i>-<i>k</i>NN, B<i>xz</i>-<i>k</i>NN, B<i>z</i>-Tilt-<i>k</i>NN, AtG-Yaw-<i>k</i>NN, and BtB-Yaw-Tilt-<i>k</i>NN are the components of OR (ours); Ch-B<i>xyz</i>-Tilt-BtB-AtG-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 28.891&nbsp;ms for All-<i>k</i>NN, 75.088&nbsp;ms for OR (ours), 21.600&nbsp;ms for Ch-B<i>xyz</i>-Tilt-BtB-AtG-<i>k</i>NN, and 0.038&nbsp;ms for VLM-Constraint.
-            OR (ours) presumably required a longer computation time than All-<i>k</i>NN because it computes the distances of six <i>k</i>NN models at every time step.
+            Ch-<i>k</i>NN, B<i>xyz</i>-<i>k</i>NN, B<i>xz</i>-<i>k</i>NN, B<i>z</i>-Tilt-<i>k</i>NN, AtG-Yaw-<i>k</i>NN, and BtB-Yaw-Tilt-<i>k</i>NN are the components of HROD (ours); Ch-B<i>xyz</i>-Tilt-BtB-AtG-<i>k</i>NN is the merged-detector ablation.
+            Computation time per time step: 28.891&nbsp;ms for All-<i>k</i>NN, 75.088&nbsp;ms for HROD (ours), 21.600&nbsp;ms for Ch-B<i>xyz</i>-Tilt-BtB-AtG-<i>k</i>NN, and 0.038&nbsp;ms for VLM-Constraint.
+            HROD (ours) presumably required a longer computation time than All-<i>k</i>NN because it computes the distances of six <i>k</i>NN models at every time step.
           </p>
           <ul class="takeaways">
-            <li>All-<i>k</i>NN, OR (ours), and the merged-detector ablation each detected all pre-hazard OOD and all hazard onsets (PAR&nbsp;=&nbsp;HAR&nbsp;=&nbsp;100%). All-<i>k</i>NN presumably did not miss this hazard because raising the bucket changes several observation variables at once, such as the bucket height, the displacement of the lift-arm cylinders, and their speed.</li>
+            <li>All-<i>k</i>NN, HROD (ours), and the merged-detector ablation each detected all pre-hazard OOD and all hazard onsets (PAR&nbsp;=&nbsp;HAR&nbsp;=&nbsp;100%). All-<i>k</i>NN presumably did not miss this hazard because raising the bucket changes several observation variables at once, such as the bucket height, the displacement of the lift-arm cylinders, and their speed.</li>
             <li>VLM-Constraint generated seven constraints. The one for the roof, <code>bucket_roof_overlap</code>, requires <code>bucket_position</code> to be more than 0.75&nbsp;m away horizontally from the footprint of the roof or more than 0.35&nbsp;m away vertically from the roof slab, and it detected only 75.50% of the hazard onsets and 8.48% of the pre-hazard OOD. Because <code>bucket_position</code> is one designated point on the bucket, the bucket can collide with the roof while this point is still more than 0.75&nbsp;m away horizontally, which happened in 49 of the 200 test trajectories.</li>
             <li>Under the travel-speed change, the FAR of HROD (17.43%) was substantially lower than that of All-<i>k</i>NN (88.70%), which monitors observation variables that directly reflect the travel speed, such as <code>front_body_linear_velocity_local_x</code> and <code>engine_rpm</code>. Among the components of HROD, Ch-<i>k</i>NN had the highest FAR (12.85%); we expect that this is because the travel speed changes how the path-tracking controller steers the wheel loader along the planned path, which shifts the combinations of position, heading, and steering angle that Ch-<i>k</i>NN monitors.</li>
             <li>The FAR of VLM-Constraint under the travel-speed change (6.68%) was raised entirely by <code>front_running_gear_dump_bed_overlap</code>, which requires the front axle to stay more than 1.1&nbsp;m away from the inner footprint of the dump bed, whereas the controller stops the wheel loader with its front axle less than 0.8&nbsp;m from it to dump the soil. The constraint was therefore violated during the nominal dumping motion in every test trajectory and in every expert trajectory. Its FAR of zero on the bucket&ndash;roof collision test data arises only because those trajectories ended at the roof, before the wheel loader reached the dump bed.</li>
