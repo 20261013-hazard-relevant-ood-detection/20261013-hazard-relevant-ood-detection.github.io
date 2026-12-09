@@ -1057,7 +1057,7 @@
         <h2 class="title is-3 has-text-centered">Prompts</h2>
         <p class="section-lead">
           The system prompt of each method is common to the three tasks, and the user prompt of each task is shared by HROD and VLM-Constraint.
-          Together with these prompts, the VLM (GPT-6.1 Sol) receives frames sampled every 2&nbsp;s from a safe expert-demonstration video and <code>allowed_components</code>, the list of the observation-variable names described in the user prompt.
+          Together with these prompts, the VLM (GPT-6.1 Sol) receives frames sampled every 2&nbsp;s from a safe expert-demonstration video and <code>allowed_components</code>, the list of the observation variables in the observation space of each task (see &ldquo;Observation and action spaces&rdquo; in each experiment); the VLM selects the variables to monitor only from this list.
         </p>
 
         <h3 class="prompt-group-title">System prompts</h3>
