@@ -948,6 +948,12 @@ code {
   font-size: 0.9rem;
 }
 
+.scenario-note {
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
 /* Observation and action space lists */
 .spaces-label {
   font-weight: 700;
