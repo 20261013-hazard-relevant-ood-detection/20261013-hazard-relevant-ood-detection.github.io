@@ -724,13 +724,6 @@ code {
   color: var(--text-primary);
 }
 
-.findings-note {
-  margin-top: 0.75rem;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
 /* Experiments: compared methods and metrics */
 .legend-title {
   margin-bottom: 0.25rem;
@@ -1076,6 +1069,14 @@ code {
   min-width: 900px;
 }
 
+/* Many-column tables: tighter cells so that the table fits the text column
+   on desktop; long method names are broken with <br> in index.html */
+.table.results-table.is-wide th,
+.table.results-table.is-wide td {
+  padding-right: 0.5em;
+  padding-left: 0.5em;
+}
+
 /* ".table.results-table" is needed to outrank Bulma's
    ".table td:not([align]) { text-align: inherit }" */
 .table.results-table th,
@@ -1164,27 +1165,7 @@ code {
   font-size: 0.85rem;
 }
 
-/* Placeholder for content that is not yet available */
-.tbd-note {
-  margin-bottom: 1rem;
-  padding: 1rem;
-  color: var(--text-light);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-align: center;
-  background: var(--background-secondary);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--border-radius);
-}
-
 /* Prompts */
-.prompt-note {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
 .prompt-group-title {
   margin: 2rem 0 0.75rem;
   color: var(--text-primary);
