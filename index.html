@@ -1310,7 +1310,6 @@ The environment action is a four-element vector, and each element is clipped to 
         <ul class="limitations-list">
           <li>HROD depends strongly on the VLM's ability to identify task-specific hazards and to select the relevant observation variables. A hazard that the VLM fails to anticipate is not monitored unless it manifests in the observation variables selected for another hazard.</li>
           <li>The current implementation computes <i>k</i>NN distances directly in the selected input subspace, so it would not work well for high-dimensional inputs such as images or terrain height maps.</li>
-          <li>Although the framework is detector-agnostic, only <i>k</i>NN was evaluated as the low-level OOD detector.</li>
           <li>The experiments were limited to three tasks in simulation. We plan to validate the framework on a broader range of tasks, including tasks with real robots.</li>
         </ul>
       </div>
