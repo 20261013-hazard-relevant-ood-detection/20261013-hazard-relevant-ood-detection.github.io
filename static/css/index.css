@@ -1138,6 +1138,11 @@ code {
   background: #dbeafe;
 }
 
+/* Values shown for reference only (not compared with the other methods) */
+.results-table td.is-reference {
+  color: var(--text-light);
+}
+
 .results-table strong {
   color: var(--text-primary);
   font-weight: 800;
