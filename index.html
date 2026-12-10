@@ -343,6 +343,63 @@
           </div>
         </div>
 
+        <!-- Division of roles between hazard anticipation and hazard detection -->
+        <figure class="roles">
+          <div class="table-container">
+            <table class="roles-table">
+              <caption class="is-sr-only">Which component anticipates hazards and which component decides when to raise an alarm in each method</caption>
+              <colgroup>
+                <col class="roles-col-method">
+                <col class="roles-col-role">
+                <col class="roles-col-role">
+                <col class="roles-col-consequence">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="is-sr-only">Method</span></th>
+                  <th scope="col" class="roles-role">What to monitor<span class="roles-sub">hazard anticipation and variable selection</span></th>
+                  <th scope="col" class="roles-role">When to raise an alarm<span class="roles-sub">detection threshold</span></th>
+                  <th scope="col">Consequence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">All-<i>k</i>NN <span class="roles-kind">(baseline)</span></th>
+                  <td colspan="2" class="roles-lane-cell">
+                    <div class="roles-lane">
+                      <span class="role-none">No selection<small>all observation variables</small></span>
+                      <span class="role-gap"></span>
+                      <span class="role-chip is-knn"><i>k</i>NN<small>threshold calibrated on safe expert data</small></span>
+                    </div>
+                  </td>
+                  <td>Responds to any OOD, including hazard-irrelevant OOD.</td>
+                </tr>
+                <tr>
+                  <th scope="row">VLM-Constraint <span class="roles-kind">(baseline)</span></th>
+                  <td colspan="2" class="roles-lane-cell">
+                    <div class="roles-lane">
+                      <span class="role-chip is-vlm is-both">VLM<span class="is-sr-only"> (both roles)</span><small>generates the constraints and their thresholds</small></span>
+                    </div>
+                  </td>
+                  <td>Thresholds are not grounded in data: hazard onsets are missed, or nominal behavior raises alarms.</td>
+                </tr>
+                <tr class="is-ours">
+                  <th scope="row">HROD <span class="roles-kind">(ours)</span></th>
+                  <td colspan="2" class="roles-lane-cell">
+                    <div class="roles-lane">
+                      <span class="role-chip is-vlm">VLM<small>identifies hazards and selects variables</small></span>
+                      <span class="role-arrow" aria-hidden="true"></span><span class="is-sr-only"> passes the selected variables to </span>
+                      <span class="role-chip is-knn"><i>k</i>NN<small>threshold calibrated on safe expert data</small></span>
+                    </div>
+                  </td>
+                  <td>Preferentially detects hazard-relevant OOD while raising fewer alarms on hazard-irrelevant OOD.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>HROD divides the roles: the VLM anticipates hazards and selects what to monitor, and <i>k</i>NN detectors built from safe expert data decide when to raise an alarm.</figcaption>
+        </figure>
+
         <nav class="task-nav" aria-label="Experiments">
           <a href="#bulldozer">Bulldozer</a>
           <a href="#excavator">Excavator</a>

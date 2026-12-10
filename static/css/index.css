@@ -767,6 +767,173 @@ code {
   text-decoration: underline;
 }
 
+/* Division of roles: which component anticipates hazards and which one
+   decides when to raise an alarm. The two role columns of each row are one
+   colspan cell holding a flex "lane", so that a chip can span both roles
+   (VLM-Constraint) or two chips can be joined by an arrow (HROD). */
+.roles {
+  margin: 1.5rem 0 2rem;
+}
+
+.roles .table-container {
+  margin-bottom: 0.75rem;
+}
+
+.roles-table {
+  width: 100%;
+  min-width: 720px; /* scroll horizontally on narrow screens instead of squeezing columns */
+  table-layout: fixed;
+  border: 1px solid var(--border-color);
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.roles-col-method { width: 17%; }
+.roles-col-role { width: 24%; }
+.roles-col-consequence { width: 35%; }
+
+.roles-table th,
+.roles-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.roles-table thead th {
+  background: var(--background-accent);
+  color: var(--text-primary);
+  font-weight: 700;
+  vertical-align: top;
+}
+
+.roles-table thead th.roles-role {
+  text-align: center;
+}
+
+.roles-sub {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.roles-table tbody th {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.roles-kind {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.roles-table tbody td:last-child {
+  border-left: 1px solid var(--border-color);
+}
+
+.roles-table tr.is-ours th,
+.roles-table tr.is-ours td {
+  background: #eff6ff;
+}
+
+.roles-table tr.is-ours td:last-child {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* No horizontal padding: each half of the lane then lines up with one of
+   the two role columns in the header */
+.roles-table td.roles-lane-cell {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.roles-lane {
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.role-chip,
+.role-none {
+  flex: 0 0 calc(50% - 2rem);
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.role-chip small,
+.role-none small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.role-chip {
+  color: #fff;
+}
+
+.role-chip small {
+  opacity: 0.9;
+}
+
+.role-chip.is-vlm {
+  background: #6d28d9;
+}
+
+.role-chip.is-knn {
+  background: #1d4ed8;
+}
+
+.role-chip.is-both {
+  flex: 1 1 auto;
+}
+
+.role-none {
+  border: 1px dashed #cbd5e1;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.role-gap {
+  flex: 1 1 auto;
+}
+
+.role-arrow {
+  position: relative;
+  flex: 1 1 auto;
+  height: 2px;
+  margin: 0 0.5rem 0 0.25rem;
+  background: var(--text-primary);
+}
+
+.role-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.3rem;
+  border: 0.35rem solid transparent;
+  border-right-width: 0;
+  border-left: 0.5rem solid var(--text-primary);
+  transform: translateY(-50%);
+}
+
+.roles figcaption {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
 .task-nav {
   display: flex;
   flex-wrap: wrap;
