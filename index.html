@@ -304,7 +304,7 @@
             </li>
             <li>
               <strong>Fast enough for online use.</strong>
-              HROD took 33.397, 33.988, and 75.088&nbsp;ms per time step in the three experiments, all shorter than 100&nbsp;ms, so it can run without delay at 10&nbsp;Hz.
+              HROD took 33.397, 33.988, and 75.088&nbsp;ms per time step in the three experiments, all shorter than 100&nbsp;ms, so it can run without delay at 10&nbsp;Hz (<a href="#computation-time">table</a>).
             </li>
             <li>
               <strong>Logical OR vs. merged detector.</strong>
@@ -347,6 +347,7 @@
           <a href="#bulldozer">Bulldozer</a>
           <a href="#excavator">Excavator</a>
           <a href="#wheel-loader">Wheel loader</a>
+          <a href="#computation-time">Computation time</a>
         </nav>
 
         <!-- Bulldozer experiment -->
@@ -565,7 +566,6 @@
           <p class="table-note">
             <i>xz</i>: <code>position_{x,z}</code>; <i>&theta;</i>: <code>orientation_pitch</code>.
             <i>xz</i>-<i>k</i>NN and <i>&theta;</i>-<i>k</i>NN are the components of HROD (ours); <i>xz</i>-<i>&theta;</i>-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 35.899&nbsp;ms for All-<i>k</i>NN, 33.397&nbsp;ms for HROD (ours), 22.697&nbsp;ms for <i>xz</i>-<i>&theta;</i>-<i>k</i>NN, and 0.002&nbsp;ms for VLM-Constraint.
             The PAR of VLM-Constraint, in parentheses, is for reference only (see Metrics).
           </p>
           <ul class="takeaways">
@@ -769,7 +769,6 @@
           <p class="table-note">
             BtB: <code>bucket_to_bed_vector_{x,y,z}</code>; Cyl: <code>{boom,arm,bucket}_cylinder</code>.
             BtB-<i>k</i>NN and Cyl-<i>k</i>NN are the components of HROD (ours); BtB-Cyl-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 71.412&nbsp;ms for All-<i>k</i>NN, 33.988&nbsp;ms for HROD (ours), 22.597&nbsp;ms for BtB-Cyl-<i>k</i>NN, and 0.003&nbsp;ms for VLM-Constraint.
             The PAR of VLM-Constraint, in parentheses, is for reference only (see Metrics).
           </p>
           <div class="takeaways-with-figure">
@@ -1046,8 +1045,6 @@
           <p class="table-note">
             Ch: <code>front_axle_position_{x,y}</code>, <code>front_body_yaw</code>, and <code>steering_angle</code>; B<i>xyz</i>: <code>bucket_position_{x,y,z}</code>; B<i>xz</i>: <code>bucket_position_{x,z}</code>; B<i>z</i>: <code>bucket_position_z</code>; Tilt: <code>bucket_tilt_cylinder</code>; BtB: <code>bucket_to_bed_vector_{x,y,z}</code>; AtG: <code>front_axle_to_goal_vector_{x,y}</code>; Yaw: <code>front_body_yaw</code>.
             Ch-<i>k</i>NN, B<i>xyz</i>-<i>k</i>NN, B<i>xz</i>-<i>k</i>NN, B<i>z</i>-Tilt-<i>k</i>NN, AtG-Yaw-<i>k</i>NN, and BtB-Yaw-Tilt-<i>k</i>NN are the components of HROD (ours); Ch-B<i>xyz</i>-Tilt-BtB-AtG-<i>k</i>NN is the merged-detector ablation.
-            Computation time per time step: 28.891&nbsp;ms for All-<i>k</i>NN, 75.088&nbsp;ms for HROD (ours), 21.600&nbsp;ms for Ch-B<i>xyz</i>-Tilt-BtB-AtG-<i>k</i>NN, and 0.038&nbsp;ms for VLM-Constraint.
-            HROD (ours) was slowest in the wheel loader experiment, presumably because it computes the distances of six <i>k</i>NN models at every time step.
             The PAR of VLM-Constraint, in parentheses, is for reference only (see Metrics).
           </p>
           <ul class="takeaways">
@@ -1058,6 +1055,58 @@
           </ul>
         </div>
         <!-- End wheel loader experiment -->
+
+        <!-- Computation time -->
+        <div class="experiment" id="computation-time">
+          <h3 class="title is-4 experiment-title">Computation Time</h3>
+          <div class="table-container">
+            <table class="table results-table is-compact" id="results-computation-time">
+              <caption class="is-sr-only">Computation time per time step in milliseconds</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="metric-col">Method (ms per time step)</th>
+                  <th scope="col" class="group-start">Bulldozer</th>
+                  <th scope="col">Excavator</th>
+                  <th scope="col">Wheel loader</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">VLM-Constraint (baseline)</th>
+                  <td class="group-start">0.002</td>
+                  <td>0.003</td>
+                  <td>0.038</td>
+                </tr>
+                <tr>
+                  <th scope="row">All-<i>k</i>NN (baseline)</th>
+                  <td class="group-start">35.899</td>
+                  <td>71.412</td>
+                  <td>28.891</td>
+                </tr>
+                <tr>
+                  <th scope="row">Merged-detector ablation</th>
+                  <td class="group-start">22.697</td>
+                  <td>22.597</td>
+                  <td>21.600</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="ours">HROD (ours)</th>
+                  <td class="group-start ours">33.397</td>
+                  <td class="ours">33.988</td>
+                  <td class="ours">75.088</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            HROD took less than 100&nbsp;ms in every experiment, so it can run without delay at 10&nbsp;Hz, although not at 100&nbsp;Hz.
+            It was slowest in the wheel loader experiment, presumably because it computes the distances of six <i>k</i>NN models at every time step.
+            VLM-Constraint was faster by several orders of magnitude because it only checks simple constraints.
+            Note that the computation time of <i>k</i>NN also depends on the amount of training data.
+            Measured on an Intel Core Ultra 9 285K with 128&nbsp;GB of memory.
+          </p>
+        </div>
+        <!-- End computation time -->
       </div>
     </section>
     <!-- End experiments -->
