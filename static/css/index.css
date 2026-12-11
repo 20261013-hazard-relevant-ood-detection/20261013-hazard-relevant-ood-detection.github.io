@@ -692,6 +692,230 @@ code {
   color: var(--text-primary);
 }
 
+/* Method overview: why only the selected variables are monitored.
+   Two inline SVG panels (all variables vs. selected variables); the panels
+   are separate SVGs so that they can stack on narrow screens without
+   shrinking the text. */
+.method-subtitle {
+  margin: 3rem auto 1.25rem;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.subspace {
+  margin: 0 auto;
+}
+
+.subspace-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.subspace-panel {
+  padding: 0.9rem 0.75rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.subspace-panel.is-ours {
+  border-color: #bfdbfe;
+  box-shadow: inset 0 3px 0 var(--primary-color);
+}
+
+.subspace-title {
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.subspace-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.subspace-svg text {
+  font-family: inherit;
+}
+
+.sub-plane {
+  fill: #f8fafc;
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+
+.sub-axis {
+  stroke: #475569;
+  stroke-width: 1.4;
+}
+
+.sub-axis.is-ghost {
+  stroke: #cbd5e1;
+  stroke-dasharray: 4 4;
+}
+
+.sub-axis-head {
+  fill: #475569;
+}
+
+.sub-axis-label {
+  fill: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sub-axis-label.is-ghost {
+  fill: #94a3b8;
+}
+
+.sub-drop {
+  stroke: #94a3b8;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.sub-drop-head {
+  fill: #94a3b8;
+}
+
+.sub-expert {
+  fill: #1e3a8a;
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+
+.sub-expert.is-ghost {
+  fill: #dbe1ea;
+}
+
+.sub-pt {
+  stroke: #fff;
+  stroke-width: 1.5;
+  paint-order: stroke;
+}
+
+.sub-pt.sub-noise {
+  fill: #16a34a;
+}
+
+.sub-pt.sub-pitch,
+.sub-pt.sub-cliff {
+  fill: #dc2626;
+}
+
+.sub-pt.is-ghost {
+  stroke-width: 1.3;
+  paint-order: normal;
+}
+
+.sub-pt.sub-noise.is-ghost {
+  fill: #dcfce7;
+  stroke: #86efac;
+}
+
+.sub-pt.sub-pitch.is-ghost,
+.sub-pt.sub-cliff.is-ghost {
+  fill: #fee2e2;
+  stroke: #fca5a5;
+}
+
+.sub-dist {
+  stroke: #0891b2;
+  stroke-width: 1.6;
+}
+
+.sub-dist-head {
+  fill: #0891b2;
+}
+
+.sub-dist-label {
+  fill: #0e7490;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.sub-label {
+  fill: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.sub-band {
+  fill: #dbeafe;
+}
+
+.sub-pill {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sub-pill.is-alarm {
+  fill: #b91c1c;
+}
+
+.sub-pill.is-ok {
+  fill: #475569;
+}
+
+.sub-pill-bg.is-alarm {
+  fill: #fee2e2;
+}
+
+.sub-pill-bg.is-ok {
+  fill: #e2e8f0;
+}
+
+.subspace-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.subspace-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.subspace-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.subspace-icon.is-wide {
+  width: 28px;
+}
+
+.subspace figcaption {
+  max-width: 46rem;
+  margin: 0.9rem auto 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .subspace-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Experiments: main results */
 .findings {
   margin: 0 auto 2rem;

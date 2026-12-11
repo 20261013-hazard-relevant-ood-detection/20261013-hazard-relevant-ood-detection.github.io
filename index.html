@@ -272,6 +272,228 @@
           In short, the VLM determines what to monitor, and the data determine the detection thresholds; because the VLM is used only offline, there is no online inference latency.
           Please see the paper for details. The prompts are listed <a href="#prompts">below</a>.
         </p>
+        <!-- Variable-selection illustration -->
+        <h3 class="method-subtitle">Why monitor only the selected variables?</h3>
+        <figure class="subspace">
+          <div class="subspace-panels">
+            <div class="subspace-panel">
+              <p class="subspace-title">Monitoring all observation variables</p>
+              <svg class="subspace-svg" viewBox="0 0 420 372" role="img" aria-labelledby="subspace-all-title subspace-all-desc">
+              <title id="subspace-all-title">k-nearest-neighbor distances when all observation variables are monitored</title>
+              <desc id="subspace-all-desc">Three-dimensional scatter plot with the axes pitch angle, position x, and engine speed. The expert data form a compact cloud. Three test observations are far from the cloud: engine-speed noise along the engine-speed axis, safe-pitch-angle exceedance along the pitch-angle axis, and cliff-edge overrun along the position axis. All three raise alarms.</desc>
+              <defs><marker id="sub-axis-all" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sub-axis-head" d="M0,1 L9,5 L0,9 z"/></marker><marker id="sub-dist-all" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="sub-dist-head" d="M0,1.5 L9,5 L0,8.5 z"/></marker><marker id="sub-drop-all" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="sub-drop-head" d="M0,1.5 L9,5 L0,8.5 z"/></marker></defs>
+              <line class="sub-axis" x1="185" y1="215" x2="410" y2="215" marker-end="url(#sub-axis-all)"/>
+              <line class="sub-axis" x1="185" y1="215" x2="57.4" y2="342.6" marker-end="url(#sub-axis-all)"/>
+              <text class="sub-axis-label" x="416" y="206" text-anchor="end">Pitch angle</text>
+              <text class="sub-axis-label" x="49.4" y="361.6" text-anchor="start">Position x</text>
+              <line class="sub-axis" x1="185" y1="215" x2="185" y2="33" marker-end="url(#sub-axis-all)"/>
+              <text class="sub-axis-label" x="176" y="41" text-anchor="end">Engine speed</text>
+              <circle class="sub-expert" cx="250.5" cy="152.3" r="4"/>
+              <circle class="sub-expert" cx="251.3" cy="164.9" r="4"/>
+              <circle class="sub-expert" cx="246.5" cy="168.5" r="4"/>
+              <circle class="sub-expert" cx="250.4" cy="181" r="4"/>
+              <circle class="sub-expert" cx="237.6" cy="154.5" r="4"/>
+              <circle class="sub-expert" cx="250" cy="148.9" r="4"/>
+              <circle class="sub-expert" cx="220.5" cy="151.6" r="4"/>
+              <circle class="sub-expert" cx="242.3" cy="183.9" r="4"/>
+              <circle class="sub-expert" cx="248.2" cy="181.9" r="4"/>
+              <circle class="sub-expert" cx="258.8" cy="159.6" r="4"/>
+              <circle class="sub-expert" cx="259.3" cy="159.5" r="4"/>
+              <circle class="sub-expert" cx="239.8" cy="172.2" r="4"/>
+              <circle class="sub-expert" cx="240.8" cy="165.9" r="4"/>
+              <circle class="sub-expert" cx="215.6" cy="152.2" r="4"/>
+              <circle class="sub-expert" cx="238.2" cy="192.1" r="4"/>
+              <circle class="sub-expert" cx="229.1" cy="154.4" r="4"/>
+              <circle class="sub-expert" cx="240.4" cy="184.3" r="4"/>
+              <circle class="sub-expert" cx="238" cy="161.7" r="4"/>
+              <circle class="sub-expert" cx="257.3" cy="169.8" r="4"/>
+              <circle class="sub-expert" cx="226.9" cy="170" r="4"/>
+              <circle class="sub-expert" cx="209.9" cy="168" r="4"/>
+              <circle class="sub-expert" cx="207.8" cy="179.1" r="4"/>
+              <circle class="sub-expert" cx="224.2" cy="154.3" r="4"/>
+              <circle class="sub-expert" cx="201.7" cy="190.6" r="4"/>
+              <circle class="sub-expert" cx="237.7" cy="196" r="4"/>
+              <circle class="sub-expert" cx="225" cy="156.5" r="4"/>
+              <circle class="sub-expert" cx="234.4" cy="196.2" r="4"/>
+              <circle class="sub-expert" cx="225.4" cy="179.3" r="4"/>
+              <circle class="sub-expert" cx="247.9" cy="183" r="4"/>
+              <circle class="sub-expert" cx="236.3" cy="166.2" r="4"/>
+              <circle class="sub-expert" cx="214.2" cy="178.4" r="4"/>
+              <circle class="sub-expert" cx="223.6" cy="161.8" r="4"/>
+              <circle class="sub-expert" cx="227.2" cy="196.1" r="4"/>
+              <circle class="sub-expert" cx="211" cy="192.4" r="4"/>
+              <circle class="sub-expert" cx="220.4" cy="180.8" r="4"/>
+              <circle class="sub-expert" cx="233.8" cy="183.3" r="4"/>
+              <line class="sub-dist" x1="223.4" y1="106" x2="224.8" y2="150.5" marker-start="url(#sub-dist-all)" marker-end="url(#sub-dist-all)"/>
+              <line class="sub-dist" x1="328.6" y1="169.9" x2="263.3" y2="169.9" marker-start="url(#sub-dist-all)" marker-end="url(#sub-dist-all)"/>
+              <text class="sub-dist-label" x="302" y="186.9" text-anchor="middle"><tspan font-style="italic">k</tspan>NN distance</text>
+              <line class="sub-dist" x1="148.4" y1="277.9" x2="207.5" y2="197.2" marker-start="url(#sub-dist-all)" marker-end="url(#sub-dist-all)"/>
+              <rect class="sub-pt sub-noise" x="216.9" y="89.8" width="12.3" height="12.3" rx="1"/>
+              <polygon class="sub-pt sub-pitch" points="338.6,162.2 346,175.5 331.2,175.5"/>
+              <polygon class="sub-pt sub-cliff" points="142.5,277.6 149.8,286 142.5,294.4 135.2,286"/>
+              <text class="sub-label" x="236" y="93">Engine-speed noise</text>
+              <rect class="sub-pill-bg is-alarm" x="236" y="101.5" width="45.5" height="17" rx="8.5"/><text class="sub-pill is-alarm" x="258.8" y="114" text-anchor="middle">Alarm</text>
+              <text class="sub-label" text-anchor="middle"><tspan x="338.6" y="138.9">Safe-pitch-angle</tspan><tspan x="338.6" y="153.9">exceedance</tspan></text>
+              <rect class="sub-pill-bg is-alarm" x="351.6" y="162.4" width="45.5" height="17" rx="8.5"/><text class="sub-pill is-alarm" x="374.4" y="174.9" text-anchor="middle">Alarm</text>
+              <text class="sub-label" x="155.5" y="283">Cliff-edge overrun</text>
+              <rect class="sub-pill-bg is-alarm" x="155.5" y="291.5" width="45.5" height="17" rx="8.5"/><text class="sub-pill is-alarm" x="178.2" y="304" text-anchor="middle">Alarm</text>
+              </svg>
+            </div>
+            <div class="subspace-panel is-ours">
+              <p class="subspace-title">Monitoring only the variables selected by the VLM (HROD)</p>
+              <svg class="subspace-svg" viewBox="0 0 420 372" role="img" aria-labelledby="subspace-sel-title subspace-sel-desc">
+              <title id="subspace-sel-title">k-nearest-neighbor distances when only the selected variables are monitored</title>
+              <desc id="subspace-sel-desc">The same three-dimensional plot, with the engine-speed axis and the original points drawn faintly. Every point is projected onto the plane spanned by the pitch angle and the position, which are the variables selected by the VLM. On this plane, engine-speed noise falls within the expert data and raises no alarm, whereas safe-pitch-angle exceedance and cliff-edge overrun remain far from the expert data and raise alarms.</desc>
+              <defs><marker id="sub-axis-sel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sub-axis-head" d="M0,1 L9,5 L0,9 z"/></marker><marker id="sub-dist-sel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="sub-dist-head" d="M0,1.5 L9,5 L0,8.5 z"/></marker><marker id="sub-drop-sel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="sub-drop-head" d="M0,1.5 L9,5 L0,8.5 z"/></marker></defs>
+              <polygon class="sub-plane" points="185,215 410,215 282.4,342.6 57.4,342.6"/>
+              <g transform="matrix(150,0,-88,88,185,215)">
+              <circle class="sub-band" cx="0.481" cy="0.374" r="0.11"/>
+              <circle class="sub-band" cx="0.486" cy="0.353" r="0.11"/>
+              <circle class="sub-band" cx="0.374" cy="0.355" r="0.11"/>
+              <circle class="sub-band" cx="0.562" cy="0.396" r="0.11"/>
+              <circle class="sub-band" cx="0.486" cy="0.326" r="0.11"/>
+              <circle class="sub-band" cx="0.508" cy="0.406" r="0.11"/>
+              <circle class="sub-band" cx="0.565" cy="0.333" r="0.11"/>
+              <circle class="sub-band" cx="0.583" cy="0.276" r="0.11"/>
+              <circle class="sub-band" cx="0.460" cy="0.489" r="0.11"/>
+              <circle class="sub-band" cx="0.552" cy="0.461" r="0.11"/>
+              <circle class="sub-band" cx="0.371" cy="0.374" r="0.11"/>
+              <circle class="sub-band" cx="0.557" cy="0.197" r="0.11"/>
+              <circle class="sub-band" cx="0.384" cy="0.308" r="0.11"/>
+              <circle class="sub-band" cx="0.385" cy="0.253" r="0.11"/>
+              <circle class="sub-band" cx="0.336" cy="0.383" r="0.11"/>
+              <circle class="sub-band" cx="0.541" cy="0.299" r="0.11"/>
+              <circle class="sub-band" cx="0.684" cy="0.343" r="0.11"/>
+              <circle class="sub-band" cx="0.541" cy="0.319" r="0.11"/>
+              <circle class="sub-band" cx="0.582" cy="0.253" r="0.11"/>
+              <circle class="sub-band" cx="0.539" cy="0.267" r="0.11"/>
+              <circle class="sub-band" cx="0.524" cy="0.491" r="0.11"/>
+              <circle class="sub-band" cx="0.529" cy="0.203" r="0.11"/>
+              <circle class="sub-band" cx="0.576" cy="0.384" r="0.11"/>
+              <circle class="sub-band" cx="0.554" cy="0.343" r="0.11"/>
+              <circle class="sub-band" cx="0.518" cy="0.445" r="0.11"/>
+              <circle class="sub-band" cx="0.595" cy="0.431" r="0.11"/>
+              <circle class="sub-band" cx="0.666" cy="0.291" r="0.11"/>
+              <circle class="sub-band" cx="0.616" cy="0.495" r="0.11"/>
+              <circle class="sub-band" cx="0.550" cy="0.303" r="0.11"/>
+              <circle class="sub-band" cx="0.544" cy="0.182" r="0.11"/>
+              <circle class="sub-band" cx="0.455" cy="0.444" r="0.11"/>
+              <circle class="sub-band" cx="0.492" cy="0.242" r="0.11"/>
+              <circle class="sub-band" cx="0.499" cy="0.396" r="0.11"/>
+              <circle class="sub-band" cx="0.571" cy="0.231" r="0.11"/>
+              <circle class="sub-band" cx="0.662" cy="0.414" r="0.11"/>
+              <circle class="sub-band" cx="0.657" cy="0.281" r="0.11"/>
+              </g>
+              <line class="sub-axis" x1="185" y1="215" x2="410" y2="215" marker-end="url(#sub-axis-sel)"/>
+              <line class="sub-axis" x1="185" y1="215" x2="57.4" y2="342.6" marker-end="url(#sub-axis-sel)"/>
+              <text class="sub-axis-label" x="416" y="206" text-anchor="end">Pitch angle</text>
+              <text class="sub-axis-label" x="49.4" y="361.6" text-anchor="start">Position x</text>
+              <line class="sub-axis is-ghost" x1="185" y1="215" x2="185" y2="33"/>
+              <text class="sub-axis-label is-ghost" text-anchor="end"><tspan x="176" y="41">Engine speed</tspan><tspan x="176" y="56">(not monitored)</tspan></text>
+              <circle class="sub-expert is-ghost" cx="250.5" cy="152.3" r="4"/>
+              <circle class="sub-expert is-ghost" cx="251.3" cy="164.9" r="4"/>
+              <circle class="sub-expert is-ghost" cx="246.5" cy="168.5" r="4"/>
+              <circle class="sub-expert is-ghost" cx="250.4" cy="181" r="4"/>
+              <circle class="sub-expert is-ghost" cx="237.6" cy="154.5" r="4"/>
+              <circle class="sub-expert is-ghost" cx="250" cy="148.9" r="4"/>
+              <circle class="sub-expert is-ghost" cx="220.5" cy="151.6" r="4"/>
+              <circle class="sub-expert is-ghost" cx="242.3" cy="183.9" r="4"/>
+              <circle class="sub-expert is-ghost" cx="248.2" cy="181.9" r="4"/>
+              <circle class="sub-expert is-ghost" cx="258.8" cy="159.6" r="4"/>
+              <circle class="sub-expert is-ghost" cx="259.3" cy="159.5" r="4"/>
+              <circle class="sub-expert is-ghost" cx="239.8" cy="172.2" r="4"/>
+              <circle class="sub-expert is-ghost" cx="240.8" cy="165.9" r="4"/>
+              <circle class="sub-expert is-ghost" cx="215.6" cy="152.2" r="4"/>
+              <circle class="sub-expert is-ghost" cx="238.2" cy="192.1" r="4"/>
+              <circle class="sub-expert is-ghost" cx="229.1" cy="154.4" r="4"/>
+              <circle class="sub-expert is-ghost" cx="240.4" cy="184.3" r="4"/>
+              <circle class="sub-expert is-ghost" cx="238" cy="161.7" r="4"/>
+              <circle class="sub-expert is-ghost" cx="257.3" cy="169.8" r="4"/>
+              <circle class="sub-expert is-ghost" cx="226.9" cy="170" r="4"/>
+              <circle class="sub-expert is-ghost" cx="209.9" cy="168" r="4"/>
+              <circle class="sub-expert is-ghost" cx="207.8" cy="179.1" r="4"/>
+              <circle class="sub-expert is-ghost" cx="224.2" cy="154.3" r="4"/>
+              <circle class="sub-expert is-ghost" cx="201.7" cy="190.6" r="4"/>
+              <circle class="sub-expert is-ghost" cx="237.7" cy="196" r="4"/>
+              <circle class="sub-expert is-ghost" cx="225" cy="156.5" r="4"/>
+              <circle class="sub-expert is-ghost" cx="234.4" cy="196.2" r="4"/>
+              <circle class="sub-expert is-ghost" cx="225.4" cy="179.3" r="4"/>
+              <circle class="sub-expert is-ghost" cx="247.9" cy="183" r="4"/>
+              <circle class="sub-expert is-ghost" cx="236.3" cy="166.2" r="4"/>
+              <circle class="sub-expert is-ghost" cx="214.2" cy="178.4" r="4"/>
+              <circle class="sub-expert is-ghost" cx="223.6" cy="161.8" r="4"/>
+              <circle class="sub-expert is-ghost" cx="227.2" cy="196.1" r="4"/>
+              <circle class="sub-expert is-ghost" cx="211" cy="192.4" r="4"/>
+              <circle class="sub-expert is-ghost" cx="220.4" cy="180.8" r="4"/>
+              <circle class="sub-expert is-ghost" cx="233.8" cy="183.3" r="4"/>
+              <line class="sub-drop" x1="223" y1="105" x2="223" y2="242" marker-end="url(#sub-drop-sel)"/>
+              <line class="sub-drop" x1="338.6" y1="178.9" x2="338.6" y2="231.4" marker-end="url(#sub-drop-sel)"/>
+              <line class="sub-drop" x1="142.5" y1="295" x2="142.5" y2="315" marker-end="url(#sub-drop-sel)"/>
+              <circle class="sub-expert" cx="250.5" cy="231" r="4"/>
+              <circle class="sub-expert" cx="251.3" cy="232.3" r="4"/>
+              <circle class="sub-expert" cx="246.5" cy="232.8" r="4"/>
+              <circle class="sub-expert" cx="250.4" cy="235.3" r="4"/>
+              <circle class="sub-expert" cx="237.6" cy="236.3" r="4"/>
+              <circle class="sub-expert" cx="250" cy="237.2" r="4"/>
+              <circle class="sub-expert" cx="220.5" cy="237.3" r="4"/>
+              <circle class="sub-expert" cx="242.3" cy="238.5" r="4"/>
+              <circle class="sub-expert" cx="248.2" cy="239.3" r="4"/>
+              <circle class="sub-expert" cx="258.8" cy="239.7" r="4"/>
+              <circle class="sub-expert" cx="259.3" cy="240.6" r="4"/>
+              <circle class="sub-expert" cx="239.8" cy="241.3" r="4"/>
+              <circle class="sub-expert" cx="240.8" cy="241.7" r="4"/>
+              <circle class="sub-expert" cx="215.6" cy="242.1" r="4"/>
+              <circle class="sub-expert" cx="238.2" cy="243" r="4"/>
+              <circle class="sub-expert" cx="229.1" cy="243.7" r="4"/>
+              <circle class="sub-expert" cx="240.4" cy="244.3" r="4"/>
+              <circle class="sub-expert" cx="238" cy="245.2" r="4"/>
+              <circle class="sub-expert" cx="257.3" cy="245.2" r="4"/>
+              <circle class="sub-expert" cx="226.9" cy="246.1" r="4"/>
+              <circle class="sub-expert" cx="209.9" cy="246.2" r="4"/>
+              <circle class="sub-expert" cx="207.8" cy="247.9" r="4"/>
+              <circle class="sub-expert" cx="224.2" cy="247.9" r="4"/>
+              <circle class="sub-expert" cx="201.7" cy="248.7" r="4"/>
+              <circle class="sub-expert" cx="237.7" cy="248.8" r="4"/>
+              <circle class="sub-expert" cx="225" cy="249.8" r="4"/>
+              <circle class="sub-expert" cx="234.4" cy="249.9" r="4"/>
+              <circle class="sub-expert" cx="225.4" cy="250.7" r="4"/>
+              <circle class="sub-expert" cx="247.9" cy="251.4" r="4"/>
+              <circle class="sub-expert" cx="236.3" cy="253" r="4"/>
+              <circle class="sub-expert" cx="214.2" cy="254.1" r="4"/>
+              <circle class="sub-expert" cx="223.6" cy="254.1" r="4"/>
+              <circle class="sub-expert" cx="227.2" cy="255.6" r="4"/>
+              <circle class="sub-expert" cx="211" cy="258" r="4"/>
+              <circle class="sub-expert" cx="220.4" cy="258.2" r="4"/>
+              <circle class="sub-expert" cx="233.8" cy="258.6" r="4"/>
+              <line class="sub-dist" x1="328.6" y1="241.9" x2="263.3" y2="244.9" marker-start="url(#sub-dist-sel)" marker-end="url(#sub-dist-sel)"/>
+              <text class="sub-dist-label" x="277.3" y="261.4" text-anchor="start"><tspan font-style="italic">k</tspan>NN distance</text>
+              <line class="sub-dist" x1="149.7" y1="318" x2="206.7" y2="262.2" marker-start="url(#sub-dist-sel)" marker-end="url(#sub-dist-sel)"/>
+              <rect class="sub-pt sub-noise is-ghost" x="216.9" y="89.8" width="12.3" height="12.3" rx="1"/>
+              <polygon class="sub-pt sub-pitch is-ghost" points="338.6,162.2 346,175.5 331.2,175.5"/>
+              <polygon class="sub-pt sub-cliff is-ghost" points="142.5,277.6 149.8,286 142.5,294.4 135.2,286"/>
+              <rect class="sub-pt sub-noise" x="216.9" y="245.8" width="12.3" height="12.3" rx="1"/>
+              <polygon class="sub-pt sub-pitch" points="338.6,233.7 346,247 331.2,247"/>
+              <polygon class="sub-pt sub-cliff" points="142.5,316.6 149.8,325 142.5,333.4 135.2,325"/>
+              <text class="sub-label" x="236" y="93">Engine-speed noise</text>
+              <rect class="sub-pill-bg is-ok" x="236" y="101.5" width="64.4" height="17" rx="8.5"/><text class="sub-pill is-ok" x="268.2" y="114" text-anchor="middle">No alarm</text>
+              <text class="sub-label" text-anchor="middle"><tspan x="338.6" y="138.9">Safe-pitch-angle</tspan><tspan x="338.6" y="153.9">exceedance</tspan></text>
+              <rect class="sub-pill-bg is-alarm" x="351.6" y="162.4" width="45.5" height="17" rx="8.5"/><text class="sub-pill is-alarm" x="374.4" y="174.9" text-anchor="middle">Alarm</text>
+              <text class="sub-label" x="155.5" y="330">Cliff-edge overrun</text>
+              <rect class="sub-pill-bg is-alarm" x="271.5" y="317.5" width="45.5" height="17" rx="8.5"/><text class="sub-pill is-alarm" x="294.2" y="330" text-anchor="middle">Alarm</text>
+              </svg>
+            </div>
+          </div>
+          <ul class="subspace-legend">
+            <li><svg class="subspace-icon" viewBox="0 0 16 16" aria-hidden="true"><circle class="sub-expert" cx="8" cy="8" r="4.5"/></svg> Expert data (in-distribution)</li>
+            <li><svg class="subspace-icon" viewBox="0 0 16 16" aria-hidden="true"><rect class="sub-pt sub-noise" x="3.1" y="3.1" width="9.9" height="9.9" rx="1"/></svg> Engine-speed noise (hazard-irrelevant OOD)</li>
+            <li><svg class="subspace-icon" viewBox="0 0 16 16" aria-hidden="true"><polygon class="sub-pt sub-pitch" points="8,1.8 13.9,12.5 2.1,12.5"/></svg> Safe-pitch-angle exceedance (hazard-relevant OOD)</li>
+            <li><svg class="subspace-icon" viewBox="0 0 16 16" aria-hidden="true"><polygon class="sub-pt sub-cliff" points="8,1.3 13.9,8 8,14.7 2.1,8"/></svg> Cliff-edge overrun (hazard-relevant OOD)</li>
+            <li><svg class="subspace-icon is-wide" viewBox="0 0 28 16" aria-hidden="true"><path class="sub-dist-head" d="M1,8 L7,5 L7,11 z M27,8 L21,5 L21,11 z"/><line class="sub-dist" x1="6" y1="8" x2="22" y2="8"/></svg> Distance to the nearest expert data</li>
+            <li><svg class="subspace-icon is-wide" viewBox="0 0 28 16" aria-hidden="true"><rect class="sub-band" x="1" y="2" width="26" height="12" rx="6"/></svg> Within the detection threshold</li>
+          </ul>
+          <figcaption>Conceptual illustration with three of the bulldozer&rsquo;s observation variables. When all variables are monitored, engine-speed noise is far from the expert data, as are safe-pitch-angle exceedance and cliff-edge overrun, so all three raise alarms. When only the variables selected by the VLM are monitored, engine-speed noise falls within the expert data, and only the two hazard-relevant OOD observations raise alarms. For simplicity, the selected variables are drawn as one plane; HROD builds a separate detector for each hazard.</figcaption>
+        </figure>
+        <!-- End variable-selection illustration -->
       </div>
     </section>
     <!-- End method overview -->
